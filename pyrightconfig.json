@@ -1,0 +1,6 @@
+{
+  "extraPaths": ["backend"],
+  "venvPath": "backend",
+  "venv": ".venv",
+  "exclude": ["frontend", "**/node_modules", "**/.venv"]
+}

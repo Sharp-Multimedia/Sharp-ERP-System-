@@ -1,0 +1,4 @@
+-r base.txt
+pytest>=8
+pytest-django>=4.9
+ruff

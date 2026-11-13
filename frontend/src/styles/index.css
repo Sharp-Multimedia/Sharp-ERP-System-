@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/500.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+
+/* Sharp ERP System design tokens. Brand red (from the triangle logo) is for accents; brand-700 is the AA-compliant
+   shade for white-on-red buttons and red text on white (~7:1). */
+@theme {
+  --font-sans: "Inter Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #fff1f1;
+  --color-brand-100: #ffe1e1;
+  --color-brand-200: #fec7c7;
+  --color-brand-500: #e53935;
+  --color-brand-600: #c8202a;
+  --color-brand-700: #b0161d;
+  --color-brand-800: #8e1117;
+
+  --color-ink: #171717;
+  --color-muted: #666666;
+  --color-subtle: #8a8a8a;
+  --color-surface: #f7f7f7;
+  --color-line: #e7e7e7;
+  --color-line-strong: #d4d4d4;
+
+  --color-success-50: #ecfdf3;
+  --color-success-700: #15803d;
+  --color-warning-50: #fffbeb;
+  --color-warning-700: #a16207;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-info-50: #eff6ff;
+  --color-info-700: #1d4ed8;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-card: 0 1px 2px rgb(23 23 23 / 0.04), 0 1px 3px rgb(23 23 23 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    color: var(--color-ink);
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "tnum" 0;
+  }
+  body {
+    @apply bg-white text-[15px] leading-relaxed text-ink;
+  }
+  /* Devanagari needs a little more line height to avoid clipped matras. */
+  :lang(mr), :lang(hi) {
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(23 23 23 / 0.45);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Entrance motion for dashboards: fade + small rise, staggered via --delay. Reduced-motion is handled above. */
+@keyframes xs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xs-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@utility animate-fade-up {
+  animation: xs-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@utility animate-shimmer {
+  background-size: 200% 100%;
+  animation: xs-shimmer 2.4s linear infinite;
+}
+
+/* POS: a scanned line flashes, a bumped quantity pops */
+@keyframes xs-flash {
+  0% {
+    background-color: var(--color-brand-100);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes xs-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@utility animate-flash {
+  animation: xs-flash 1.2s ease-out both;
+}
+@utility animate-pop {
+  animation: xs-pop 0.35s ease-out;
+}
+
+/* Dashboard motion: columns grow from the baseline, decorative shapes float, rows slide in */
+@keyframes xs-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes xs-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-10px, -14px) scale(1.06);
+  }
+}
+@keyframes xs-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xs-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+@utility animate-grow-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: xs-grow-y 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@utility animate-float {
+  animation: xs-float 7s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+@utility animate-slide-in {
+  animation: xs-slide-in 0.4s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+@utility animate-wiggle {
+  animation: xs-wiggle 0.5s ease-in-out;
+}
+
+/* ---------- Marketing website ---------- */
+
+/* Smooth scrolling for in-page links (#features, #pricing…). Reduced-motion users jump instead. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Scrollable but without a visible scrollbar (touch / trackpad still scroll). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Softer, longer entrance used when sections scroll into view. */
+@keyframes xs-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@utility animate-reveal {
+  animation: xs-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Panel swap (module / solution tabs): fade with a slight zoom. */
+@keyframes xs-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-swap {
+  animation: xs-swap 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Rotating hero word: rises in from below. */
+@keyframes xs-word {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@utility animate-word {
+  animation: xs-word 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Auto-advance progress bar on the active module tab. */
+@keyframes xs-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@utility animate-progress {
+  transform-origin: left;
+  animation: xs-progress var(--duration, 6s) linear both;
+}

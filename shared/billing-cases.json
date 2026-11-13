@@ -1,0 +1,467 @@
+{
+  "_note": "Shared by backend (pytest) and frontend (vitest). Regenerate only when billing rules change on purpose.",
+  "cases": [
+    {
+      "name": "single inclusive 5% item",
+      "bill_discount": "0",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "299.00",
+          "quantity": "1",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "299.00",
+            "bill_share": "0",
+            "taxable": "284.76",
+            "cgst": "7.12",
+            "sgst": "7.12",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "299.00"
+          }
+        ],
+        "totals": {
+          "items_total": "299.00",
+          "discount_total": "0",
+          "taxable_total": "284.76",
+          "cgst_total": "7.12",
+          "sgst_total": "7.12",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "299.00",
+          "round_off": "0.00",
+          "grand_total": "299.00"
+        }
+      }
+    },
+    {
+      "name": "mixed slabs, quantities, line discount",
+      "bill_discount": "0",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "40.00",
+          "quantity": "3",
+          "tax_rate": "18",
+          "cess_rate": "0",
+          "line_discount": "5.00",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "52.50",
+          "quantity": "2",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "10.00",
+          "quantity": "1",
+          "tax_rate": "0",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "120.00",
+            "bill_share": "0",
+            "taxable": "97.46",
+            "cgst": "8.77",
+            "sgst": "8.77",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "115.00"
+          },
+          {
+            "gross": "105.00",
+            "bill_share": "0",
+            "taxable": "100.00",
+            "cgst": "2.50",
+            "sgst": "2.50",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "105.00"
+          },
+          {
+            "gross": "10.00",
+            "bill_share": "0",
+            "taxable": "10.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "10.00"
+          }
+        ],
+        "totals": {
+          "items_total": "235.00",
+          "discount_total": "5.00",
+          "taxable_total": "207.46",
+          "cgst_total": "11.27",
+          "sgst_total": "11.27",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "230.00",
+          "round_off": "0.00",
+          "grand_total": "230.00"
+        }
+      }
+    },
+    {
+      "name": "loose weight item 0.750 kg",
+      "bill_discount": "0",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "46.00",
+          "quantity": "0.750",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "34.50",
+            "bill_share": "0",
+            "taxable": "32.86",
+            "cgst": "0.82",
+            "sgst": "0.82",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "34.50"
+          }
+        ],
+        "totals": {
+          "items_total": "34.50",
+          "discount_total": "0",
+          "taxable_total": "32.86",
+          "cgst_total": "0.82",
+          "sgst_total": "0.82",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "34.50",
+          "round_off": "0.50",
+          "grand_total": "35.00"
+        }
+      }
+    },
+    {
+      "name": "bill discount shared across lines",
+      "bill_discount": "25.00",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "120.00",
+          "quantity": "1",
+          "tax_rate": "18",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "33.33",
+          "quantity": "3",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "75.00",
+          "quantity": "1",
+          "tax_rate": "40",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "120.00",
+            "bill_share": "10.17",
+            "taxable": "93.08",
+            "cgst": "8.38",
+            "sgst": "8.37",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "109.83"
+          },
+          {
+            "gross": "99.99",
+            "bill_share": "8.47",
+            "taxable": "87.16",
+            "cgst": "2.18",
+            "sgst": "2.18",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "91.52"
+          },
+          {
+            "gross": "75.00",
+            "bill_share": "6.36",
+            "taxable": "49.03",
+            "cgst": "9.81",
+            "sgst": "9.80",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "68.64"
+          }
+        ],
+        "totals": {
+          "items_total": "294.99",
+          "discount_total": "25.00",
+          "taxable_total": "229.27",
+          "cgst_total": "20.37",
+          "sgst_total": "20.35",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "269.99",
+          "round_off": "0.01",
+          "grand_total": "270.00"
+        }
+      }
+    },
+    {
+      "name": "GST-exclusive pricing",
+      "bill_discount": "0",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "100.00",
+          "quantity": "2",
+          "tax_rate": "18",
+          "cess_rate": "0",
+          "line_discount": "10.00",
+          "price_includes_tax": false
+        },
+        {
+          "unit_price": "19.99",
+          "quantity": "1",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": false
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "200.00",
+            "bill_share": "0",
+            "taxable": "190.00",
+            "cgst": "17.10",
+            "sgst": "17.10",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "224.20"
+          },
+          {
+            "gross": "19.99",
+            "bill_share": "0",
+            "taxable": "19.99",
+            "cgst": "0.50",
+            "sgst": "0.50",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "20.99"
+          }
+        ],
+        "totals": {
+          "items_total": "219.99",
+          "discount_total": "10.00",
+          "taxable_total": "209.99",
+          "cgst_total": "17.60",
+          "sgst_total": "17.60",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "245.19",
+          "round_off": "-0.19",
+          "grand_total": "245.00"
+        }
+      }
+    },
+    {
+      "name": "inter-state IGST",
+      "bill_discount": "0",
+      "interstate": true,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "1180.00",
+          "quantity": "1",
+          "tax_rate": "18",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "1180.00",
+            "bill_share": "0",
+            "taxable": "1000.00",
+            "cgst": "0",
+            "sgst": "0",
+            "igst": "180.00",
+            "cess": "0.00",
+            "total": "1180.00"
+          }
+        ],
+        "totals": {
+          "items_total": "1180.00",
+          "discount_total": "0",
+          "taxable_total": "1000.00",
+          "cgst_total": "0",
+          "sgst_total": "0",
+          "igst_total": "180.00",
+          "cess_total": "0.00",
+          "exact_total": "1180.00",
+          "round_off": "0.00",
+          "grand_total": "1180.00"
+        }
+      }
+    },
+    {
+      "name": "cess on top of GST",
+      "bill_discount": "0",
+      "interstate": false,
+      "round_total": true,
+      "lines": [
+        {
+          "unit_price": "150.00",
+          "quantity": "2",
+          "tax_rate": "40",
+          "cess_rate": "12",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "300.00",
+            "bill_share": "0",
+            "taxable": "197.37",
+            "cgst": "39.48",
+            "sgst": "39.47",
+            "igst": "0",
+            "cess": "23.68",
+            "total": "300.00"
+          }
+        ],
+        "totals": {
+          "items_total": "300.00",
+          "discount_total": "0",
+          "taxable_total": "197.37",
+          "cgst_total": "39.48",
+          "sgst_total": "39.47",
+          "igst_total": "0",
+          "cess_total": "23.68",
+          "exact_total": "300.00",
+          "round_off": "0.00",
+          "grand_total": "300.00"
+        }
+      }
+    },
+    {
+      "name": "no rounding, odd paise split",
+      "bill_discount": "0.05",
+      "interstate": false,
+      "round_total": false,
+      "lines": [
+        {
+          "unit_price": "0.33",
+          "quantity": "1",
+          "tax_rate": "5",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "0.33",
+          "quantity": "1",
+          "tax_rate": "18",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        },
+        {
+          "unit_price": "0.34",
+          "quantity": "1",
+          "tax_rate": "0",
+          "cess_rate": "0",
+          "line_discount": "0",
+          "price_includes_tax": true
+        }
+      ],
+      "expected": {
+        "lines": [
+          {
+            "gross": "0.33",
+            "bill_share": "0.02",
+            "taxable": "0.30",
+            "cgst": "0.01",
+            "sgst": "0.00",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "0.31"
+          },
+          {
+            "gross": "0.33",
+            "bill_share": "0.02",
+            "taxable": "0.26",
+            "cgst": "0.03",
+            "sgst": "0.02",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "0.31"
+          },
+          {
+            "gross": "0.34",
+            "bill_share": "0.01",
+            "taxable": "0.33",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0",
+            "cess": "0.00",
+            "total": "0.33"
+          }
+        ],
+        "totals": {
+          "items_total": "1.00",
+          "discount_total": "0.05",
+          "taxable_total": "0.89",
+          "cgst_total": "0.04",
+          "sgst_total": "0.02",
+          "igst_total": "0",
+          "cess_total": "0.00",
+          "exact_total": "0.95",
+          "round_off": "0.00",
+          "grand_total": "0.95"
+        }
+      }
+    }
+  ]
+}
