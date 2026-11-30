@@ -141,7 +141,7 @@
         without running JavaScript. React replaces it as soon as the app loads.
         It mirrors the real page content; keep the two in step.
       -->
-      <div id="seo-static" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, sans-serif; color: #171717; line-height: 1.6">
+      <!--seo-static:start--><div id="seo-static" data-path="/" style="max-width: 860px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, sans-serif; color: #171717; line-height: 1.6">
         <h1>GST Billing Software &amp; Retail ERP for Indian Shops</h1>
         <p>
           Sharp ERP is billing and ERP software for kirana stores, supermarkets and multi-branch retail chains in India. Make GST bills, manage
@@ -186,10 +186,15 @@
           WhatsApp or call <a href="tel:+919970539363">+91 99705 39363</a> · Email
           <a href="mailto:developer.sharpmultimedia@gmail.com">developer.sharpmultimedia@gmail.com</a>
         </p>
-      </div>
+      </div><!--seo-static:end-->
       <script>
-        // The text version is only for the home page; remove it straight away on app pages.
-        if (location.pathname !== "/") document.getElementById("seo-static").remove();
+        // The text version belongs to one page (the build writes a separate file for each public page). Remove it at once
+        // on any other path, e.g. app pages that fall back to this file.
+        (function () {
+          var el = document.getElementById("seo-static");
+          var norm = function (p) { return p.charAt(p.length - 1) === "/" ? p : p + "/"; };
+          if (el && norm(el.getAttribute("data-path") || "/") !== norm(location.pathname)) el.remove();
+        })();
       </script>
     </div>
     <script type="module" src="/src/main.tsx"></script>

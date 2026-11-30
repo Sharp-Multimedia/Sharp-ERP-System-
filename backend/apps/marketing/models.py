@@ -1,10 +1,12 @@
-"""Website leads (people who asked to be contacted) and anonymous website visits.
+"""Website leads (people who asked to be contacted), website visits, and visitors who told us who they are.
 
 Privacy: a SiteVisit holds no personal data: no IP address, no name. `visitor_id` is a random id the
 browser generates and keeps in localStorage, only so repeat visits are not counted as new visitors.
-Personal details exist only on a Lead, which the visitor typed in and submitted themselves.
+A name is attached to a visitor_id only when that person gives it themselves: by sending the demo form
+(Lead) or by signing up / logging in (KnownVisitor). Everyone else stays anonymous.
 """
 
+from django.conf import settings
 from django.db import models
 
 from apps.core.models import TimeStampedModel
@@ -70,3 +72,24 @@ class SiteVisit(models.Model):
 
     def __str__(self):
         return f"{self.created_at:%Y-%m-%d %H:%M} {self.path} ({self.source or 'Direct'})"
+
+
+class KnownVisitor(TimeStampedModel):
+    """A browser whose owner identified themselves, so the super admin sees a name next to its visits."""
+
+    class Kind(models.TextChoices):
+        LEAD = "lead", "Demo request"
+        ACCOUNT = "account", "Account"
+
+    visitor_id = models.CharField(max_length=40, unique=True)
+    kind = models.CharField(max_length=10, choices=Kind.choices)
+    name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=20, blank=True)
+    email = models.EmailField(blank=True)
+    business_name = models.CharField(max_length=150, blank=True)
+    lead = models.ForeignKey(Lead, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    organization = models.ForeignKey("tenancy.Organization", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    def __str__(self):
+        return f"{self.name} ({self.visitor_id})"

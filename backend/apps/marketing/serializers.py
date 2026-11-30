@@ -14,6 +14,10 @@ class VisitSerializer(serializers.Serializer):
     utm_campaign = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
 
 
+class IdentifySerializer(serializers.Serializer):
+    visitor_id = serializers.RegexField(r"^[A-Za-z0-9-]{8,40}$")
+
+
 class LeadCreateSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=120)
     phone = serializers.CharField(max_length=20)

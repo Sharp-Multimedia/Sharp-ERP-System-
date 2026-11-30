@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import i18n, { LANGUAGES, type Lang } from "@/i18n";
 import { api, isAuthError, setTenantHeaders } from "@/lib/api";
+import { identifyVisitor } from "@/features/website/track";
 import type { Me, MembershipStore, MembershipSummary } from "@/types/api";
 
 const ORG_KEY = "sharp.org";
@@ -170,6 +171,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (state.status === "authenticated") write(HAD_SESSION_KEY, "1");
     else if (state.status === "anonymous") write(HAD_SESSION_KEY, null);
   }, [state.status]);
+
+  // Someone who first came through the website and now signs in: their earlier visits get their name in the super-admin console.
+  const userId = me?.user.id;
+  useEffect(() => {
+    if (userId) identifyVisitor(userId, (visitor_id) => api("/marketing/identify/", { method: "POST", body: { visitor_id } }));
+  }, [userId]);
 
   return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
 }

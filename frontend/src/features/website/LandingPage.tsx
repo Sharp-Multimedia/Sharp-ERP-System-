@@ -14,6 +14,7 @@ import { VideoDemo } from "./VideoDemo";
 import { Industries } from "./Industries";
 import { DayTimeline, FeatureCatalogue, GoLive, GstAndLanguages, PlanCompare, SeoOverview } from "./sections";
 import { Container, delay, Reveal, SectionTitle } from "./ui";
+import { SEO_PAGES } from "./seoPages";
 import { CONTACT, DEMO_VIDEO, INCLUDED_IN_ALL, PLANS, TRIAL_DAYS } from "./siteConfig";
 
 const NAV = [
@@ -739,21 +740,22 @@ function DemoButton({ form, title, className, children }: { form: string; title?
 
 function SiteFooter() {
   const cols = [
-    { title: "Product", links: [["Features", "#features"], ["Solutions", "#solutions"], ["Hardware", "#hardware"], ["Pricing", "#pricing"]] },
+    { title: "Product", links: [["Features", "#features"], ["Solutions", "#solutions"], ["Hardware", "#hardware"], ["Pricing", "#pricing"], ...SEO_PAGES.filter((p) => p.kind === "feature").map((p) => [p.name, p.path])] },
+    { title: "Billing software for", links: SEO_PAGES.filter((p) => p.kind === "industry").map((p) => [p.name, p.path]) },
     { title: "Get started", links: [["Start free trial", "/register"], ["Log in", "/login"], ["FAQ", "#faq"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"]] },
     { title: "Contact", links: [["WhatsApp", whatsappLink("Hi!")], [CONTACT.phone, `tel:${CONTACT.phone.replace(/\s/g, "")}`], [CONTACT.email, `mailto:${CONTACT.email}`]] },
   ];
   return (
     <footer className="border-t border-line bg-surface">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <Container className="grid grid-cols-2 gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <BrandLogo />
           <p className="mt-4 max-w-xs text-sm text-muted">Retail ERP for kirana stores, supermarkets and multi-branch businesses.</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
             <p className="text-sm font-semibold">{c.title}</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+            <ul className="mt-4 space-y-2.5 text-sm text-muted [overflow-wrap:anywhere]">
               {c.links.map(([label, href]) => (
                 <li key={label}>
                   {href!.startsWith("/") ? (

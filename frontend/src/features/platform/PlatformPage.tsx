@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Building2, CircleCheck, Circle, Inbox, LayoutDashboard, LogOut, MessageCircle } from "lucide-react";
+import { BarChart3, Building2, CircleCheck, Circle, Inbox, LayoutDashboard, LogOut, MessageCircle, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -24,6 +24,7 @@ import { useList } from "@/lib/useList";
 import { PlatformLeads, type LeadStatus } from "./PlatformLeads";
 import { PlatformOverview, TrialBadge, type PlatformSummary } from "./PlatformOverview";
 import { PlatformTraffic, type TrafficSummary } from "./PlatformTraffic";
+import { PlatformVisitors } from "./PlatformVisitors";
 import { PlatformWhatsApp } from "./PlatformWhatsApp";
 
 interface PlatformOrg {
@@ -70,7 +71,7 @@ interface PlatformOrgDetail extends PlatformOrg {
   setup: { store: boolean; products: boolean; counter_login: boolean; staff: boolean; first_bill: boolean };
 }
 
-type Tab = "overview" | "leads" | "traffic" | "businesses" | "whatsapp";
+type Tab = "overview" | "leads" | "visitors" | "traffic" | "businesses" | "whatsapp";
 
 
 /** Super admin console: every business using the software, with store/counter-wise sales. */
@@ -86,6 +87,7 @@ export function PlatformPage() {
   const tabs: { key: Tab; label: string; icon: typeof Inbox; badge?: number }[] = [
     { key: "overview", label: t("platform.tabs.overview"), icon: LayoutDashboard },
     { key: "leads", label: t("platform.tabs.leads"), icon: Inbox, badge: newLeads },
+    { key: "visitors", label: t("platform.tabs.visitors"), icon: Users },
     { key: "traffic", label: t("platform.tabs.traffic"), icon: BarChart3 },
     { key: "businesses", label: t("platform.tabs.businesses"), icon: Building2 },
     { key: "whatsapp", label: t("platform.tabs.whatsapp"), icon: MessageCircle },
@@ -140,6 +142,7 @@ export function PlatformPage() {
           ))}
         {tab === "whatsapp" && <PlatformWhatsApp />}
         {tab === "leads" && <PlatformLeads counts={traffic.data?.leads_by_status as Partial<Record<LeadStatus, number>> | undefined} />}
+        {tab === "visitors" && <PlatformVisitors onOpenBusiness={setOpenId} />}
         {tab === "traffic" &&
           (traffic.isPending ? (
             <LoadingState />

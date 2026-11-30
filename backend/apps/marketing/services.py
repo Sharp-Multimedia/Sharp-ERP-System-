@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from apps.customers.models import normalize_phone
 
-from .models import Lead, SiteVisit
+from .models import KnownVisitor, Lead, SiteVisit
 
 # Referrer domain fragment -> friendly source name
 _REFERRERS = [
@@ -65,7 +65,7 @@ def device_from_user_agent(ua: str) -> str:
 def record_visit(*, visitor_id, path, referrer, utm_source, utm_medium, utm_campaign, user_agent, own_host=""):
     return SiteVisit.objects.create(
         visitor_id=visitor_id[:40],
-        path=(path or "/")[:200],
+        path=(path or "/").rstrip("/")[:200] or "/",  # "/page" and "/page/" are the same page
         source=classify_source(utm_source, referrer, own_host),
         referrer_domain=referrer_domain(referrer)[:120],
         utm_medium=(utm_medium or "")[:60],
@@ -75,7 +75,7 @@ def record_visit(*, visitor_id, path, referrer, utm_source, utm_medium, utm_camp
 
 
 def create_lead(data: dict, *, referrer="", utm_source="", own_host="") -> Lead:
-    return Lead.objects.create(
+    lead = Lead.objects.create(
         name=data["name"].strip(),
         phone=normalize_phone(data["phone"]),
         email=data.get("email", "").strip(),
@@ -88,6 +88,49 @@ def create_lead(data: dict, *, referrer="", utm_source="", own_host="") -> Lead:
         utm_campaign=data.get("utm_campaign", "")[:100],
         visitor_id=data.get("visitor_id", "")[:40],
     )
+    identify_lead(lead)
+    return lead
+
+
+def identify_lead(lead: Lead) -> None:
+    """Name this browser's visits after the person who sent the form, unless it already belongs to an account."""
+    if not lead.visitor_id:
+        return
+    known = KnownVisitor.objects.filter(visitor_id=lead.visitor_id).first()
+    if known and known.kind == KnownVisitor.Kind.ACCOUNT:
+        return
+    KnownVisitor.objects.update_or_create(
+        visitor_id=lead.visitor_id,
+        defaults={
+            "kind": KnownVisitor.Kind.LEAD,
+            "name": lead.name,
+            "phone": lead.phone,
+            "email": lead.email,
+            "business_name": lead.business_name,
+            "lead": lead,
+        },
+    )
+
+
+def identify_user(visitor_id: str, user) -> KnownVisitor:
+    """A signed-in user's browser: their account details replace any earlier demo-form details."""
+    membership = user.memberships.filter(is_active=True).select_related("organization").order_by("created_at").first()
+    org = membership.organization if membership else None
+    lead = Lead.objects.filter(visitor_id=visitor_id).first()
+    known, _ = KnownVisitor.objects.update_or_create(
+        visitor_id=visitor_id,
+        defaults={
+            "kind": KnownVisitor.Kind.ACCOUNT,
+            "name": user.full_name or user.email,
+            "phone": getattr(user, "phone", "") or "",
+            "email": user.email,
+            "business_name": org.name if org else "",
+            "user": user,
+            "organization": org,
+            "lead": lead,
+        },
+    )
+    return known
 
 
 def update_lead(lead: Lead, *, status=None, notes=None) -> Lead:

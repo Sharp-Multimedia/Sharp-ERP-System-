@@ -4,12 +4,14 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { seoPages } from "./vite-seo";
+
 const backend = process.env.VITE_BACKEND_URL ?? "http://127.0.0.1:8000";
 // Phones only allow camera access on HTTPS, so `npm run dev:https` serves a self-signed cert on the LAN.
 const https = process.argv.includes("--https");
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), ...(https ? [basicSsl()] : [])],
+  plugins: [react(), tailwindcss(), seoPages(), ...(https ? [basicSsl()] : [])],
   resolve: { alias: { "@": "/src" } },
   build: {
     rollupOptions: {

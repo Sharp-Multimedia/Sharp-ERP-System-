@@ -1122,7 +1122,8 @@
       "leads": "Leads",
       "traffic": "Website traffic",
       "businesses": "Businesses",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "visitors": "Visitors"
     },
     "leads": {
       "title": "Website leads",
@@ -1189,7 +1190,7 @@
       "noData": "No visits recorded yet.",
       "noLeads": "No leads yet.",
       "noCampaigns": "No tagged campaign links yet.",
-      "privacy": "Visits are anonymous: no names, phone numbers or IP addresses are stored, and browsers set to “Do Not Track” are skipped. Personal details exist only for people who filled the lead form themselves."
+      "privacy": "Visits are anonymous unless the visitor gives their name themselves (demo form, sign-up or login). No IP addresses are stored, and browsers set to “Do Not Track” are skipped."
     },
     "manage": {
       "saved": "Subscription updated.",
@@ -1247,6 +1248,29 @@
         "5": "App settings → Basic: add privacy policy URL, icon and category, then switch the app to Live.",
         "6": "Verify your business and request Advanced access to whatsapp_business_management and whatsapp_business_messaging. Until approved only people with a role on the app can connect."
       }
+    },
+    "visitors": {
+      "title": "Website visitors",
+      "who": "Visitor",
+      "anonymous": "Anonymous visitor",
+      "kind": {
+        "lead": "Demo request",
+        "account": "Account"
+      },
+      "pages": "Pages viewed",
+      "activity": "{{views}} page views · on {{visits}} day(s)",
+      "lastSeen": "Last seen",
+      "firstSeen": "First: {{when}}",
+      "summary": "{{known}} of {{total}} visitors have a name",
+      "search": "Search name, phone, business…",
+      "show": "Show",
+      "all": "All visitors",
+      "knownOnly": "Only with a name",
+      "period": "Period",
+      "days_one": "Today",
+      "days_other": "Last {{count}} days",
+      "empty": "No visitors in this period.",
+      "note": "A name appears only when the person gives it: by sending the demo form, signing up or logging in. Their earlier visits from the same browser are then shown under that name. Everyone else stays anonymous; the website cannot see names, phone numbers or IP addresses of other visitors."
     }
   },
   "hr": {

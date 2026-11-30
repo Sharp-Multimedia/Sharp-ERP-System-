@@ -14,7 +14,7 @@ export const LEGAL = {
   product: "Sharp ERP",
   company: "Sharp ERP System",
   email: "developer.sharpmultimedia@gmail.com",
-  updated: "12 November 2026",
+  updated: "30 November 2026",
 };
 
 /**

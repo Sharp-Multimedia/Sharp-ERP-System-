@@ -20,6 +20,7 @@ const ProductFormPage = lazy(() => import("@/features/catalog/ProductFormPage").
 const ProductsPage = lazy(() => import("@/features/catalog/ProductsPage").then((m) => ({ default: m.ProductsPage })));
 const DashboardPage = lazy(() => import("@/features/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })));
 const POSPage = lazy(() => import("@/features/pos/POSPage").then((m) => ({ default: m.POSPage })));
+const SeoLandingPage = lazy(() => import("@/features/website/SeoLandingPage").then((m) => ({ default: m.SeoLandingPage })));
 const LandingPage = lazy(() => import("@/features/website/LandingPage").then((m) => ({ default: m.LandingPage })));
 const PlatformPage = lazy(() => import("@/features/platform/PlatformPage").then((m) => ({ default: m.PlatformPage })));
 const PlatformStandalone = lazy(() => import("@/features/platform/PlatformPage").then((m) => ({ default: m.PlatformStandalone })));
@@ -105,6 +106,10 @@ function AppRoutes() {
       {/* Reachable whether signed in or not (invite links). */}
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       {/* Bill a customer opens from the WhatsApp link: public, signed token */}
+      {/* Search landing pages (content in features/website/seoPages.ts; the build also writes them as static HTML) */}
+      {["/billing-software/:slug", "/gst-billing-software", "/inventory-management-software", "/whatsapp-billing"].map((path) => (
+        <Route key={path} path={path} element={<Suspense fallback={<LoadingState className="min-h-dvh" />}><SeoLandingPage /></Suspense>} />
+      ))}
       <Route path="/privacy" element={<Suspense fallback={<LoadingState className="min-h-dvh" />}><PrivacyPage /></Suspense>} />
       <Route path="/terms" element={<Suspense fallback={<LoadingState className="min-h-dvh" />}><TermsPage /></Suspense>} />
       <Route path="/data-deletion" element={<Suspense fallback={<LoadingState className="min-h-dvh" />}><DataDeletionPage /></Suspense>} />

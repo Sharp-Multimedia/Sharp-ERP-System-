@@ -68,6 +68,7 @@ export function PrivacyPage() {
           <li><strong>Business information:</strong> business and store names, addresses, GSTIN, products, prices, stock, purchases, bills, payments and staff records that you enter.</li>
           <li><strong>Your customers' information:</strong> names, phone numbers, addresses, purchase history, amounts due and WhatsApp consent that a business records about its own customers.</li>
           <li><strong>WhatsApp Business data:</strong> when a business connects WhatsApp, we receive its WhatsApp Business Account ID, phone number ID, display name, an access token issued by Meta, message templates, and the delivery status (sent, delivered, read, failed) of messages sent through {LEGAL.product}.</li>
+          <li><strong>Website visits:</strong> the pages viewed on our website, the site or campaign link that brought you, and the device type, under a random ID kept in your browser (no IP address and no advertising cookies). If you later send our demo form, sign up or log in from that browser, we link those visits to your name so our team knows what you looked at. Browsers set to “Do Not Track” are not counted.</li>
           <li><strong>Technical information:</strong> device and browser details, IP address, login sessions and an activity log, used for security and to keep the service working.</li>
         </ul>
       </Section>

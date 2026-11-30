@@ -8,7 +8,7 @@ from django.core.cache import cache
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from apps.marketing.models import Lead, SiteVisit
+from apps.marketing.models import KnownVisitor, Lead, SiteVisit
 from apps.marketing.services import classify_source, device_from_user_agent
 from apps.tenancy.models import Subscription
 
@@ -111,6 +111,7 @@ def test_leads_and_traffic_are_admin_only(make_org, client_for):
     c = client_for(ns.owner, ns.org)
     assert c.get("/api/v1/platform/leads/").status_code == 403
     assert c.get("/api/v1/platform/traffic/").status_code == 403
+    assert c.get("/api/v1/platform/visitors/").status_code == 403
     assert APIClient().get("/api/v1/platform/leads/").status_code in (401, 403)
 
 
@@ -139,3 +140,44 @@ def test_admin_manages_subscription(make_org, admin_client):
     assert sub.plan.code == "starter" and sub.status == "active" and sub.current_period_end is not None
 
     assert admin_client.post(url, {"plan": "nope"}, format="json").status_code == 400
+
+
+def test_visitor_gets_a_name_from_the_demo_form(admin_client):
+    for path in ("/", "/billing-software/kirana-store/", "/billing-software/kirana-store"):
+        APIClient().post("/api/v1/marketing/visit/", {"visitor_id": VISITOR, "path": path, "utm_source": "google"}, format="json")
+    SiteVisit.objects.create(visitor_id="stranger-0000-1111", path="/", source="Direct")
+    r = APIClient().post(
+        "/api/v1/marketing/leads/",
+        {"name": "Ramesh Patil", "phone": "9876543210", "business_name": "Patil Kirana", "visitor_id": VISITOR},
+        format="json",
+    )
+    assert r.status_code == 201
+
+    body = admin_client.get("/api/v1/platform/visitors/").json()
+    assert body["visitor_count"] == 2 and body["known_count"] == 1
+    named = next(v for v in body["results"] if v["visitor_id"] == VISITOR)
+    assert (named["name"], named["kind"], named["phone"], named["business_name"]) == ("Ramesh Patil", "lead", "+919876543210", "Patil Kirana")
+    assert named["views"] == 3 and named["pages"] == ["/", "/billing-software/kirana-store"] and named["source"] == "Google"
+    stranger = next(v for v in body["results"] if v["visitor_id"] != VISITOR)
+    assert stranger["name"] == "" and stranger["kind"] == ""
+
+    only_known = admin_client.get("/api/v1/platform/visitors/?known=1").json()
+    assert [v["visitor_id"] for v in only_known["results"]] == [VISITOR]
+    assert admin_client.get("/api/v1/platform/visitors/?search=patil").json()["count"] == 1
+
+
+def test_signed_in_user_names_their_browser(make_org, client_for, admin_client):
+    ns = make_org("Gupta Stores")
+    SiteVisit.objects.create(visitor_id=VISITOR, path="/", source="Instagram")
+    Lead.objects.create(name="R Gupta", phone="+919800000000", visitor_id=VISITOR)
+    c = client_for(ns.owner)
+    assert c.post("/api/v1/marketing/identify/", {"visitor_id": "<bad>"}, format="json").status_code == 400
+    assert c.post("/api/v1/marketing/identify/", {"visitor_id": VISITOR}, format="json").status_code == 204
+
+    k = KnownVisitor.objects.get(visitor_id=VISITOR)
+    assert (k.kind, k.name, k.business_name, k.organization_id) == ("account", ns.owner.full_name, "Gupta Stores", ns.org.pk)
+    # A later demo form from the same browser does not overwrite the account
+    APIClient().post("/api/v1/marketing/leads/", {"name": "Someone Else", "phone": "9811111111", "visitor_id": VISITOR}, format="json")
+    k.refresh_from_db()
+    assert k.kind == "account" and k.name == ns.owner.full_name
+    assert APIClient().post("/api/v1/marketing/identify/", {"visitor_id": VISITOR}, format="json").status_code in (401, 403)

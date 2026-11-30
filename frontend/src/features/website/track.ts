@@ -1,7 +1,8 @@
 /**
- * Anonymous website analytics. Sends one beacon per page load with the path, where the visitor came
- * from (referrer / utm tags) and a random id kept in localStorage so repeat visits aren't double-counted.
- * No cookies, no personal data, and nothing at all if the browser asks not to be tracked.
+ * Website analytics. Sends one beacon per page viewed with the path, where the visitor came from
+ * (referrer / utm tags) and a random id kept in localStorage so repeat visits aren't double-counted.
+ * No cookies and nothing at all if the browser asks not to be tracked. The visits stay anonymous unless the
+ * person later gives their name themselves (demo form, sign-up or login), see identifyVisitor().
  */
 
 const VID_KEY = "sharp.vid";
@@ -61,13 +62,26 @@ function doNotTrack() {
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true;
 }
 
-let sent = false;
+let lastPath = "";
 
 export function trackVisit() {
-  if (sent || doNotTrack()) return;
-  sent = true;
+  if (lastPath === window.location.pathname || doNotTrack()) return;
+  lastPath = window.location.pathname;
   const a = attribution();
   const body = JSON.stringify({ ...a, path: window.location.pathname });
   // Fire-and-forget; analytics must never break the page.
   fetch("/api/v1/marketing/visit/", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true, credentials: "omit" }).catch(() => {});
+}
+
+const IDENTIFIED_KEY = "sharp.vid.identified";
+
+/** After sign-in: tell the server whose browser this is, so the super admin sees a name next to its website visits. Once per sign-in. */
+export function identifyVisitor(userId: string, send: (visitorId: string) => Promise<unknown>) {
+  try {
+    if (doNotTrack() || !localStorage.getItem(VID_KEY) || sessionStorage.getItem(IDENTIFIED_KEY) === userId) return;
+    sessionStorage.setItem(IDENTIFIED_KEY, userId);
+  } catch {
+    return;
+  }
+  send(visitorId()).catch(() => {});
 }

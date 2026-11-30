@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Min, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
@@ -17,8 +17,8 @@ from apps.tenancy.models import Organization
 from apps.tenancy.platform_views import IsPlatformAdmin
 
 from . import services
-from .models import Lead, SiteVisit
-from .serializers import LeadCreateSerializer, LeadSerializer, VisitSerializer
+from .models import KnownVisitor, Lead, SiteVisit
+from .serializers import IdentifySerializer, LeadCreateSerializer, LeadSerializer, VisitSerializer
 
 
 def _own_host(request):
@@ -58,6 +58,100 @@ class LeadCreateView(APIView):
             return Response({"ok": True}, status=status.HTTP_201_CREATED)
         services.create_lead(data, referrer=data.get("referrer", ""), utm_source=data.get("utm_source", ""), own_host=_own_host(request))
         return Response({"ok": True}, status=status.HTTP_201_CREATED)
+
+
+class IdentifyView(APIView):
+    """Called by the web app once a user is signed in: links this browser's website visits to their account."""
+
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(request=IdentifySerializer, responses={204: None})
+    def post(self, request):
+        s = IdentifySerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        services.identify_user(s.validated_data["visitor_id"], request.user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PlatformVisitorsView(APIView):
+    """Website visitors, newest first, with a name wherever the person gave one (demo form, sign-up or login)."""
+
+    permission_classes = [IsAuthenticated, IsPlatformAdmin]
+    PAGE_SIZE = 25
+
+    @extend_schema(responses={200: dict})
+    def get(self, request):
+        p = request.query_params
+        try:
+            days = max(1, min(int(p.get("days", 30)), 365))
+            page = max(1, int(p.get("page", 1)))
+        except ValueError:
+            days, page = 30, 1
+        visits = SiteVisit.objects.filter(created_at__gte=timezone.now() - timedelta(days=days))
+        known_ids = KnownVisitor.objects.values("visitor_id")
+        if p.get("known") == "1":
+            visits = visits.filter(visitor_id__in=known_ids)
+        search = (p.get("search") or "").strip()
+        if search:
+            match = KnownVisitor.objects.filter(
+                Q(name__icontains=search) | Q(phone__icontains=search) | Q(email__icontains=search) | Q(business_name__icontains=search)
+            ).values("visitor_id")
+            visits = visits.filter(visitor_id__in=match)
+
+        grouped = (
+            visits.values("visitor_id")
+            .annotate(first_seen=Min("created_at"), last_seen=Max("created_at"), views=Count("id"))
+            .order_by("-last_seen")
+        )
+        total = grouped.count()
+        rows = list(grouped[(page - 1) * self.PAGE_SIZE : page * self.PAGE_SIZE])
+        ids = [r["visitor_id"] for r in rows]
+
+        detail = {}
+        for v in visits.filter(visitor_id__in=ids).order_by("created_at").values(
+            "visitor_id", "path", "source", "referrer_domain", "utm_campaign", "device", "created_at"
+        ):
+            d = detail.setdefault(v["visitor_id"], {"source": v["source"] or "Direct", "campaign": v["utm_campaign"], "pages": [], "days": set()})
+            d["device"] = v["device"]  # the latest one wins
+            d["days"].add(timezone.localtime(v["created_at"]).date())
+            if v["path"] not in d["pages"]:
+                d["pages"].append(v["path"])
+        known = {k.visitor_id: k for k in KnownVisitor.objects.filter(visitor_id__in=ids)}
+
+        results = []
+        for r in rows:
+            d = detail.get(r["visitor_id"], {})
+            k = known.get(r["visitor_id"])
+            results.append(
+                {
+                    "visitor_id": r["visitor_id"],
+                    "name": k.name if k else "",
+                    "kind": k.kind if k else "",
+                    "phone": k.phone if k else "",
+                    "email": k.email if k else "",
+                    "business_name": k.business_name if k else "",
+                    "organization_id": str(k.organization_id) if k and k.organization_id else None,
+                    "lead_id": str(k.lead_id) if k and k.lead_id else None,
+                    "first_seen": r["first_seen"],
+                    "last_seen": r["last_seen"],
+                    "views": r["views"],
+                    "visits": len(d.get("days", ())),
+                    "source": d.get("source", "Direct"),
+                    "campaign": d.get("campaign", ""),
+                    "device": d.get("device", ""),
+                    "pages": d.get("pages", [])[:8],
+                }
+            )
+        all_visitors = SiteVisit.objects.filter(created_at__gte=timezone.now() - timedelta(days=days)).values("visitor_id").distinct()
+        return Response(
+            {
+                "count": total,
+                "page_size": self.PAGE_SIZE,
+                "known_count": all_visitors.filter(visitor_id__in=known_ids).count(),
+                "visitor_count": all_visitors.count(),
+                "results": results,
+            }
+        )
 
 
 class PlatformLeadViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, mixins.UpdateModelMixin, viewsets.GenericViewSet):
