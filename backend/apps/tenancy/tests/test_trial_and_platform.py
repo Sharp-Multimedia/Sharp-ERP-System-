@@ -14,7 +14,7 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture
 def platform_admin(db):
-    return get_user_model().objects.create_superuser(email="root@xspert.test", password="Kirana#2026secure")
+    return get_user_model().objects.create_superuser(email="root@sharp.test", password="Kirana#2026secure")
 
 
 def _sub(ns):

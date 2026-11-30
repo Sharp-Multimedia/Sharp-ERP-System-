@@ -27,7 +27,7 @@ export const stepFor = (p: PortalProduct) => (p.loose ? 0.5 : 1);
 
 /** Cart kept on the phone (localStorage) so a refresh or a call doesn't lose it. */
 export function CartProvider({ slug, children }: { slug: string; children: ReactNode }) {
-  const key = `xspert-cart:${slug}`;
+  const key = `sharp-cart:${slug}`;
   const [lines, setLines] = useState<CartLine[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(key) ?? "[]") as CartLine[];

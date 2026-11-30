@@ -14,10 +14,10 @@ import { VideoDemo } from "./VideoDemo";
 import { Industries } from "./Industries";
 import { DayTimeline, FeatureCatalogue, GoLive, GstAndLanguages, PlanCompare, SeoOverview } from "./sections";
 import { Container, delay, Reveal, SectionTitle } from "./ui";
-import { CONTACT, INCLUDED_IN_ALL, PLANS, TRIAL_DAYS } from "./siteConfig";
+import { CONTACT, DEMO_VIDEO, INCLUDED_IN_ALL, PLANS, TRIAL_DAYS } from "./siteConfig";
 
 const NAV = [
-  { href: "#demo", label: "Demo" },
+  ...(DEMO_VIDEO ? [{ href: "#demo", label: "Demo" }] : []),
   { href: "#features", label: "Features" },
   { href: "#everything", label: "All features" },
   { href: "#solutions", label: "Solutions" },
@@ -223,12 +223,14 @@ function Hero() {
               Book a free demo
             </DemoButton>
           </div>
-          <a href="#demo" className="animate-fade-up group mt-5 inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink hover:text-brand-700" style={delay(280)}>
-            <span className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-card ring-1 ring-line transition-transform group-hover:scale-110">
-              <Play className="ml-0.5 size-4 fill-brand-700 text-brand-700" />
-            </span>
-            Watch how it works <span className="font-normal text-muted">(2 min)</span>
-          </a>
+          {DEMO_VIDEO && (
+            <a href="#demo" className="animate-fade-up group mt-5 inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink hover:text-brand-700" style={delay(280)}>
+              <span className="inline-flex size-9 items-center justify-center rounded-full bg-white shadow-card ring-1 ring-line transition-transform group-hover:scale-110">
+                <Play className="ml-0.5 size-4 fill-brand-700 text-brand-700" />
+              </span>
+              Watch how it works <span className="font-normal text-muted">(2 min)</span>
+            </a>
+          )}
           <ul className="animate-fade-up mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" style={delay(320)}>
             {["No credit card", `Plans from ${rupees(PLANS[0]?.price ?? 0)}/mo`, "All features included"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">

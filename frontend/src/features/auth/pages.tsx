@@ -7,7 +7,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/Button";
-import { Field, Input, Select } from "@/components/ui/Form";
+import { Field, Input, PasswordInput, Select } from "@/components/ui/Form";
 import { InlineAlert, errorMessage } from "@/components/ui/States";
 import { LANGUAGES } from "@/i18n";
 import { api } from "@/lib/api";
@@ -64,7 +64,7 @@ export function LoginPage() {
         </Field>
         <Field label={t("auth.password")} error={translateError(e.password?.message, t)} required>
           {(p) => (
-            <Input {...p} type="password" autoComplete="current-password" {...form.register("password")} />
+            <PasswordInput {...p} autoComplete="current-password" {...form.register("password")} />
           )}
         </Field>
         <div className="flex justify-end">
@@ -201,7 +201,7 @@ export function RegisterPage() {
           error={err(e.password?.message)}
           required
         >
-          {(p) => <Input {...p} type="password" autoComplete="new-password" {...form.register("password")} />}
+          {(p) => <PasswordInput {...p} autoComplete="new-password" {...form.register("password")} />}
         </Field>
         <Button type="submit" size="lg" className="w-full" loading={register.isPending}>
           {register.isPending ? t("auth.creating") : t("auth.createAccount")}
@@ -311,11 +311,11 @@ export function ResetPasswordPage() {
             required
           >
             {(p) => (
-              <Input {...p} type="password" autoComplete="new-password" autoFocus {...form.register("new_password")} />
+              <PasswordInput {...p} autoComplete="new-password" autoFocus {...form.register("new_password")} />
             )}
           </Field>
           <Field label={t("auth.confirmPassword")} error={translateError(e.confirm?.message, t)} required>
-            {(p) => <Input {...p} type="password" autoComplete="new-password" {...form.register("confirm")} />}
+            {(p) => <PasswordInput {...p} autoComplete="new-password" {...form.register("confirm")} />}
           </Field>
           <Button type="submit" size="lg" className="w-full" loading={reset.isPending}>
             {t("auth.resetPassword")}

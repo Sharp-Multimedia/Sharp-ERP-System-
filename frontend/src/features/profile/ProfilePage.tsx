@@ -8,7 +8,7 @@ import { z } from "zod";
 
 import { Button } from "@/components/ui/Button";
 import { Badge, Card, CardBody, CardHeader } from "@/components/ui/Card";
-import { Field, Input, Select } from "@/components/ui/Form";
+import { Field, Input, PasswordInput, Select } from "@/components/ui/Form";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ErrorState, InlineAlert, LoadingState, errorMessage } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
@@ -131,13 +131,13 @@ function PasswordCard() {
         <CardBody className="space-y-4">
           {formError && <InlineAlert>{formError}</InlineAlert>}
           <Field label={t("profile.currentPassword")} error={translateError(e.current_password?.message, t)} required>
-            {(p) => <Input {...p} type="password" autoComplete="current-password" {...form.register("current_password")} />}
+            {(p) => <PasswordInput {...p} autoComplete="current-password" {...form.register("current_password")} />}
           </Field>
           <Field label={t("auth.newPassword")} hint={t("auth.passwordHint")} error={translateError(e.new_password?.message, t)} required>
-            {(p) => <Input {...p} type="password" autoComplete="new-password" {...form.register("new_password")} />}
+            {(p) => <PasswordInput {...p} autoComplete="new-password" {...form.register("new_password")} />}
           </Field>
           <Field label={t("auth.confirmPassword")} error={translateError(e.confirm?.message, t)} required>
-            {(p) => <Input {...p} type="password" autoComplete="new-password" {...form.register("confirm")} />}
+            {(p) => <PasswordInput {...p} autoComplete="new-password" {...form.register("confirm")} />}
           </Field>
         </CardBody>
         <div className="flex justify-end border-t border-line px-5 py-3">

@@ -20,6 +20,8 @@ DATABASES["default"]["ATOMIC_REQUESTS"] = False  # noqa: F405
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
+# Fingerprint machines (eSSL / ZKTeco) push attendance over plain http and cannot follow a redirect.
+SECURE_REDIRECT_EXEMPT = [r"^iclock/"]
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=31536000)
@@ -37,7 +39,7 @@ STORAGES = {
 }
 
 # Real email in production (password reset, staff invites). Example for Gmail with an app password:
-#   EMAIL_URL=smtp+tls://xspert01%40gmail.com:APP_PASSWORD@smtp.gmail.com:587   (write @ in the address as %40)
+#   EMAIL_URL=smtp+tls://you%40gmail.com:APP_PASSWORD@smtp.gmail.com:587   (write @ in the address as %40)
 _email_url = env("EMAIL_URL", default="")
 if _email_url:
     vars().update(env.email_url("EMAIL_URL"))

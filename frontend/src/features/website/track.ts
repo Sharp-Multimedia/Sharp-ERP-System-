@@ -4,8 +4,8 @@
  * No cookies, no personal data, and nothing at all if the browser asks not to be tracked.
  */
 
-const VID_KEY = "xspert.vid";
-const UTM_KEY = "xspert.utm";
+const VID_KEY = "sharp.vid";
+const UTM_KEY = "sharp.utm";
 
 export interface Attribution {
   visitor_id: string;

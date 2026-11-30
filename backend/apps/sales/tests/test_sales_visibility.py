@@ -81,7 +81,7 @@ def test_member_of_other_store_cannot_see_bills(shop, client_for, add_member):
 
 @pytest.fixture
 def platform_admin(db):
-    return get_user_model().objects.create_superuser(email="root@xspert.test", password="Kirana#2026secure")
+    return get_user_model().objects.create_superuser(email="root@sharp.test", password="Kirana#2026secure")
 
 
 def test_platform_admin_lists_every_business(shop, make_org, platform_admin, client_for):

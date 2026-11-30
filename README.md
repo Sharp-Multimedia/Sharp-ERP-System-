@@ -30,9 +30,9 @@ cp .env.example .env                                    # then set DATABASE_URL
 Create the PostgreSQL database once:
 
 ```sql
-CREATE ROLE xspert LOGIN PASSWORD 'choose-a-password';
-CREATE DATABASE xspert_erp OWNER xspert;
-CREATE DATABASE xspert_erp_test OWNER xspert;   -- optional, for TEST_DATABASE_URL
+CREATE ROLE sharp LOGIN PASSWORD 'choose-a-password';
+CREATE DATABASE sharp_erp OWNER sharp;
+CREATE DATABASE sharp_erp_test OWNER sharp;   -- optional, for TEST_DATABASE_URL
 ```
 
 ### Frontend

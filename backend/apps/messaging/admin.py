@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Campaign, MessageLog, WhatsAppSettings
+from .models import Campaign, MessageLog, MessageTemplate, WhatsAppSettings
 
 
 @admin.register(WhatsAppSettings)
@@ -18,3 +18,8 @@ class CampaignAdmin(admin.ModelAdmin):
 class MessageLogAdmin(admin.ModelAdmin):
     list_display = ["created_at", "organization", "kind", "method", "status", "phone"]
     list_filter = ["kind", "status", "method"]
+
+
+@admin.register(MessageTemplate)
+class MessageTemplateAdmin(admin.ModelAdmin):
+    list_display = ["name", "organization", "template_name", "updated_at"]

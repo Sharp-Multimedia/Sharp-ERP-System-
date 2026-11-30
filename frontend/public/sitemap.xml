@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://erp.xspert.in/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>https://erp.sharpmultimedia.in/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://erp.xspert.in/register</loc>
+    <loc>https://erp.sharpmultimedia.in/register</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://erp.xspert.in/privacy</loc>
+    <loc>https://erp.sharpmultimedia.in/privacy</loc>
   </url>
   <url>
-    <loc>https://erp.xspert.in/terms</loc>
+    <loc>https://erp.sharpmultimedia.in/terms</loc>
   </url>
   <url>
-    <loc>https://erp.xspert.in/data-deletion</loc>
+    <loc>https://erp.sharpmultimedia.in/data-deletion</loc>
   </url>
 </urlset>

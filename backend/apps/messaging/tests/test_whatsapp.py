@@ -183,3 +183,78 @@ def test_cashier_cannot_manage_whatsapp(shop, add_member, client_for):
     c = client_for(cashier, shop.org)
     assert c.get("/api/v1/whatsapp/settings/").status_code == 403
     assert c.get("/api/v1/whatsapp/campaigns/").status_code == 403
+
+
+def test_saved_templates_and_campaign_from_template(shop, make_org, client_for):
+    customers.create_customer(shop.ctx, {"name": "Asha", "phone": "9000000021", "consent_whatsapp": True})
+    c = client_for(shop.owner, shop.org)
+    r = c.post("/api/v1/whatsapp/templates/", {"name": "Diwali", "message": "Hi {name}, Diwali sale at {shop}!", "template_name": "diwali_1"}, format="json")
+    assert r.status_code == 201
+    tpl = r.json()["id"]
+    c.post("/api/v1/whatsapp/templates/", {"name": "Due reminder", "message": "Hi {name}, Rs {due} is due."}, format="json")
+    assert [t["name"] for t in c.get("/api/v1/whatsapp/templates/").json()] == ["Diwali", "Due reminder"]
+    # names are unique per business, ignoring case
+    assert c.post("/api/v1/whatsapp/templates/", {"name": "diwali", "message": "Another one"}, format="json").status_code == 400
+    assert c.patch(f"/api/v1/whatsapp/templates/{tpl}/", {"message": "Hi {name}, big Diwali sale at {shop}!"}, format="json").status_code == 200
+
+    r = c.post("/api/v1/whatsapp/campaigns/", {"name": "Diwali 2026", "audience": "all", "template": tpl,
+                                               "message": "Hi {name}, big Diwali sale at {shop}!", "template_name": "diwali_1"}, format="json")
+    assert r.status_code == 201 and r.json()["template"] == tpl and r.json()["template_title"] == "Diwali"
+    # deleting the template keeps the campaign and its text
+    assert c.delete(f"/api/v1/whatsapp/templates/{tpl}/").status_code == 204
+    camp = c.get(f"/api/v1/whatsapp/campaigns/{r.json()['id']}/").json()
+    assert camp["template"] is None and camp["message"].startswith("Hi {name}, big Diwali")
+
+    # another business cannot see or use these templates
+    other = make_org(name="Other Shop")
+    oc = client_for(other.owner, other.org)
+    assert oc.get("/api/v1/whatsapp/templates/").json() == []
+    mine = c.post("/api/v1/whatsapp/templates/", {"name": "Mine", "message": "Hello {name}, welcome"}, format="json").json()["id"]
+    r = oc.post("/api/v1/whatsapp/campaigns/", {"name": "X", "audience": "all", "template": mine, "message": "Hello {name}, welcome"}, format="json")
+    assert r.status_code == 400
+
+
+def test_one_click_connect_and_disconnect(shop, client_for, settings):
+    c = client_for(shop.owner, shop.org)
+    # not configured on this server -> the UI only offers the manual form
+    settings.META_APP_ID = settings.META_APP_SECRET = settings.META_ES_CONFIG_ID = ""
+    assert c.get("/api/v1/whatsapp/settings/").json()["embedded_signup"] is None
+    assert c.post("/api/v1/whatsapp/connect/", {"code": "x", "waba_id": "1", "phone_number_id": "2"}, format="json").status_code == 400
+
+    settings.META_APP_ID, settings.META_APP_SECRET, settings.META_ES_CONFIG_ID = "app1", "appsecret", "cfg1"
+    assert c.get("/api/v1/whatsapp/settings/").json()["embedded_signup"]["config_id"] == "cfg1"
+    calls = []
+
+    def fake_urlopen(req, timeout=None):
+        calls.append((req.get_method(), req.full_url))
+        if "oauth/access_token" in req.full_url:
+            assert "client_secret=appsecret" in req.full_url and "code=thecode" in req.full_url
+            return FakeResp({"access_token": "BUSINESS_TOKEN"})
+        if req.full_url.endswith("/555/subscribed_apps") or req.full_url.endswith("/777/register"):
+            assert req.headers["Authorization"] == "Bearer BUSINESS_TOKEN"
+            return FakeResp({"success": True})
+        if "/777?" in req.full_url:
+            return FakeResp({"display_phone_number": "+91 99705 39363", "verified_name": "Shuddhayu Oils", "quality_rating": "GREEN"})
+        raise AssertionError(req.full_url)
+
+    with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+        r = c.post("/api/v1/whatsapp/connect/", {"code": "thecode", "waba_id": "555", "phone_number_id": "777"}, format="json")
+    assert r.status_code == 200, r.json()
+    body = r.json()
+    assert body["api_ready"] and body["mode"] == "cloud_api" and body["connected_via"] == "embedded"
+    assert body["display_phone_number"] == "+91 99705 39363" and body["verified_name"] == "Shuddhayu Oils"
+    assert "access_token" not in body and "registration_pin" not in body
+    cfg = WhatsAppSettings.objects.get(organization=shop.org)
+    assert cfg.access_token == "BUSINESS_TOKEN" and len(cfg.registration_pin) == 6
+    assert [m for m, _ in calls] == ["GET", "POST", "POST", "GET"]
+
+    with mock.patch("urllib.request.urlopen", return_value=FakeResp({"success": True})):
+        r = c.post("/api/v1/whatsapp/disconnect/", format="json")
+    assert r.status_code == 200 and r.json()["mode"] == "manual" and not r.json()["api_ready"]
+    assert WhatsAppSettings.objects.get(organization=shop.org).access_token == ""
+
+
+def test_cashier_cannot_connect_whatsapp(shop, add_member, client_for):
+    cashier = add_member(shop, "cashier", stores=[shop.store]).user
+    r = client_for(cashier, shop.org).post("/api/v1/whatsapp/connect/", {"code": "x", "waba_id": "1", "phone_number_id": "2"}, format="json")
+    assert r.status_code == 403

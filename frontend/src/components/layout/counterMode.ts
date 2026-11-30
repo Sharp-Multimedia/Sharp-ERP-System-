@@ -8,7 +8,7 @@ export function useIsCounterUser() {
   return (session.membership?.counters?.length ?? 0) > 0;
 }
 
-const AUTO_KEY = "xspert-counter-fullscreen-auto";
+const AUTO_KEY = "sharp-counter-fullscreen-auto";
 
 /**
  * Counter screens run full screen (no Chrome tabs/address bar). Browsers only allow entering full screen

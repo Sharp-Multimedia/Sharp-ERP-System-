@@ -17,7 +17,7 @@ from django.db import transaction
 from django.utils import timezone
 
 DEMO_ORG = "Demo Kirana Store (test data)"
-DEMO_EMAIL = "demo@xspert.test"
+DEMO_EMAIL = "demo@sharp.test"
 DEMO_PASSWORD = "Demo#2026kirana"
 DAYS = 60
 
@@ -92,7 +92,7 @@ class Command(BaseCommand):
             self._build()
         self.stdout.write(self.style.SUCCESS(
             f"\nDemo business ready. Sign in as  {DEMO_EMAIL}  /  {DEMO_PASSWORD}\n"
-            f"Cashier logins: cashier1@xspert.test and cashier2@xspert.test (same password)."
+            f"Cashier logins: cashier1@sharp.test and cashier2@sharp.test (same password)."
         ))
 
     # ------------------------------------------------------------------ build
@@ -142,7 +142,7 @@ class Command(BaseCommand):
 
         cashiers = []
         for i in (1, 2):
-            m = tenancy.invite_member(owner, email=f"cashier{i}@xspert.test", full_name=f"Demo Cashier {i}",
+            m = tenancy.invite_member(owner, email=f"cashier{i}@sharp.test", full_name=f"Demo Cashier {i}",
                                       role=owner.membership.organization.roles.get(code="cashier"),
                                       store_access=[{"store": store, "role": None}])
             m.user.set_password(DEMO_PASSWORD)

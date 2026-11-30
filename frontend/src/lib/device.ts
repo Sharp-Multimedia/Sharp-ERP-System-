@@ -3,7 +3,7 @@
  * device registers. Stage 6 moves this into IndexedDB alongside the offline queue.
  */
 
-const KEY = "xspert.device";
+const KEY = "sharp.device";
 
 interface DeviceRecord {
   identifier: string;
@@ -22,8 +22,21 @@ function newId() {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+/** The storage key was renamed once: move the old record over so the counter stays registered. */
+function adoptRenamedRecord() {
+  if (localStorage.getItem(KEY)) return;
+  for (const old of Object.keys(localStorage).filter((k) => k !== KEY && k.endsWith(".device"))) {
+    const raw = localStorage.getItem(old) ?? "";
+    if (!raw.includes('"identifier"') || !raw.includes('"registrations"')) continue;
+    localStorage.setItem(KEY, raw);
+    localStorage.removeItem(old);
+    return;
+  }
+}
+
 function load(): DeviceRecord {
   try {
+    adoptRenamedRecord();
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<DeviceRecord>;

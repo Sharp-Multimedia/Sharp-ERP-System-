@@ -28,7 +28,7 @@ import { LOOSE_UNITS, useScaleConfig } from "@/features/hardware/scale";
 import { WeighModal } from "@/features/hardware/WeighModal";
 import { useSession } from "@/features/auth/session";
 import { localName } from "@/features/catalog/api";
-import { api } from "@/lib/api";
+import { ApiError, api } from "@/lib/api";
 import { useDebounced } from "@/lib/useList";
 import { deviceIdentity } from "@/lib/device";
 import type { CashierShift, POSInvoice, Product, Store } from "@/types/api";
@@ -37,6 +37,23 @@ import { CameraScannerModal } from "./CameraScannerModal";
 import { CustomerLookup } from "./CustomerLookup";
 import type { StaffOnlineOrder } from "./OnlineOrdersPage";
 import { ReceiptModal } from "./ReceiptModal";
+
+/**
+ * Registers this browser as a POS device for the store/counter (the server treats a repeat as a no-op).
+ * A revoked device stays revoked: the server answers `device_revoked` and the cashier sees that message.
+ */
+async function registerThisDevice(store: string, counter: string, counterName?: string) {
+  const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  await api("/devices/register/", {
+    method: "POST",
+    body: {
+      identifier: deviceIdentity.get().identifier,
+      name: `${phone ? "Phone" : "Computer"} · ${counterName ?? "POS"}`,
+      store,
+      counter: counter || null,
+    },
+  });
+}
 
 interface CartLine {
   key: string;
@@ -1043,16 +1060,11 @@ function OpenShiftCard({
   const openShiftMutation = useMutation({
     mutationFn: async () => {
       // A phone or PC billing for the first time registers itself as this counter's device (no-op if it already is)
-      const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-      await api("/devices/register/", {
-        method: "POST",
-        body: {
-          identifier: deviceIdentity.get().identifier,
-          name: `${phone ? "Phone" : "Computer"} · ${activeStore?.counters.find((c) => c.id === selectedCounterId)?.name ?? "POS"}`,
-          store: selectedStoreId,
-          counter: selectedCounterId || null,
-        },
-      });
+      await registerThisDevice(
+        selectedStoreId,
+        selectedCounterId,
+        activeStore?.counters.find((c) => c.id === selectedCounterId)?.name,
+      );
       return api<CashierShift>("/sales/shifts/open/", {
         method: "POST",
         body: {
@@ -1184,7 +1196,7 @@ function PaymentModal({
   const creditBlocked = balanceDue > 0 && (!hasCustomer || !canGiveCredit);
 
   const checkoutMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const payload = {
         store: storeId,
         counter: counterId,
@@ -1204,10 +1216,20 @@ function PaymentModal({
         cash_tendered: method === "cash" ? String(tendered) : "0",
       };
 
-      return api<POSInvoice>("/sales/invoices/checkout/", {
-        method: "POST",
-        body: payload,
-      });
+      const checkout = () =>
+        api<POSInvoice>("/sales/invoices/checkout/", {
+          method: "POST",
+          body: { ...payload, device: deviceIdentity.get().identifier },
+        });
+      try {
+        return await checkout();
+      } catch (err) {
+        // This browser isn't a registered device (shift opened elsewhere, storage cleared, or it was revoked):
+        // register it for this counter and try the sale once more.
+        if (!(err instanceof ApiError) || err.code !== "device_inactive") throw err;
+        await registerThisDevice(storeId, counterId);
+        return checkout();
+      }
     },
     onSuccess: (inv) => {
       toast.success(`Bill generated: ${inv.number}`);

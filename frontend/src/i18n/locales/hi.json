@@ -41,7 +41,9 @@
     "download": "डाउनलोड",
     "name": "नाम",
     "code": "कोड",
-    "saved": "सहेजा गया."
+    "saved": "सहेजा गया.",
+    "showPassword": "पासवर्ड दिखाएं",
+    "hidePassword": "पासवर्ड छुपाएं"
   },
   "errors": {
     "generic": "कुछ गलत हो गया. कृपया फिर से कोशिश करें.",
@@ -49,7 +51,8 @@
     "forbidden": "आपको इसे देखने की अनुमति नहीं है.",
     "notFound": "आप जो खोज रहे थे वह हमें नहीं मिला.",
     "loadFailed": "यह जानकारी लोड नहीं हो सकी.",
-    "noAccess": "पहुँच नहीं है"
+    "noAccess": "पहुँच नहीं है",
+    "screenCrashed": "इस स्क्रीन पर कुछ गड़बड़ हुई। कृपया यह संदेश सपोर्ट को भेजें:"
   },
   "validation": {
     "required": "यह फ़ील्ड आवश्यक है.",
@@ -1118,7 +1121,8 @@
       "overview": "ओवरव्यू",
       "leads": "लीड्स",
       "traffic": "वेबसाइट ट्रैफ़िक",
-      "businesses": "बिज़नेस"
+      "businesses": "बिज़नेस",
+      "whatsapp": "WhatsApp"
     },
     "leads": {
       "title": "वेबसाइट लीड्स",
@@ -1212,6 +1216,37 @@
       "markDue": "भुगतान बाकी करें",
       "cancel": "सब्सक्रिप्शन रद्द करें",
       "cancelConfirm": "{{name}} का सब्सक्रिप्शन रद्द करें? आप बाद में फिर से चालू कर सकते हैं।"
+    },
+    "whatsapp": {
+      "saved": "Meta ऐप सेटिंग सेव हुई।",
+      "checks": {
+        "app": "App ID और secret सेव",
+        "oneClick": "वन-क्लिक कनेक्ट चालू",
+        "webhook": "Meta ने वेबहुक वेरिफाई किया",
+        "events": "Meta से इवेंट आ रहे हैं"
+      },
+      "connected": "{{count}} बिज़नेस एक क्लिक से जुड़े।",
+      "appTitle": "Meta ऐप",
+      "appHelp": "आपकी कंपनी का Meta ऐप। हर बिज़नेस इसी से एक क्लिक में जुड़ता है। यहीं सेव होता है; सर्वर फ़ाइल बदलने की ज़रूरत नहीं।",
+      "secretHint": "App settings → Basic से। सेव के बाद दोबारा नहीं दिखेगा।",
+      "configId": "Configuration ID",
+      "configIdHint": "Facebook Login for Business → Configurations (WhatsApp Embedded Signup)।",
+      "version": "Graph API वर्ज़न",
+      "versionHint": "डिफ़ॉल्ट के लिए खाली छोड़ें।",
+      "check": "Meta से जांचें",
+      "checkOk": "Meta ने App ID और secret स्वीकार किए: {{name}}।",
+      "webhookHelp": "इन्हें अपने Meta ऐप → WhatsApp → Configuration → Webhook में डालें। हर जुड़े बिज़नेस की डिलीवरी रिपोर्ट और जवाब यहीं आते हैं।",
+      "newToken": "नया वेरिफाई टोकन बनाएं",
+      "guideTitle": "Meta पर एक बार का सेटअप",
+      "guideHelp": "पूरे प्लेटफॉर्म के लिए आप एक बार करेंगे। दुकानों को कभी Meta पर नहीं जाना पड़ेगा।",
+      "guide": {
+        "1": "एक ऐप (टाइप Business) बनाएं और WhatsApp प्रोडक्ट जोड़ें। उसका App ID और App secret यहाँ डालें।",
+        "2": "Facebook Login for Business → Settings: 'Login with the JavaScript SDK' चालू करें और Allowed domains में {{domain}} जोड़ें।",
+        "3": "Facebook Login for Business → Configurations → 'WhatsApp Embedded Signup' टेम्पलेट से एक बनाएं। उसका Configuration ID यहाँ डालें।",
+        "4": "WhatsApp → Configuration → Webhook: इस पेज का Callback URL और Verify token डालें, वेरिफाई करें, फिर messages और message_template_status_update सब्सक्राइब करें।",
+        "5": "App settings → Basic: प्राइवेसी पॉलिसी URL, आइकन और कैटेगरी जोड़ें, फिर ऐप को Live करें।",
+        "6": "अपना बिज़नेस वेरिफाई करें और whatsapp_business_management व whatsapp_business_messaging के लिए Advanced access माँगें। मंज़ूरी तक सिर्फ ऐप पर रोल वाले लोग जुड़ सकते हैं।"
+      }
     }
   },
   "hr": {
@@ -1724,6 +1759,9 @@
   "onlineOrders": {
     "title": "ऑनलाइन ऑर्डर",
     "subtitle": "ग्राहक ऐप से आए ऑर्डर.",
+    "openShop": "ग्राहक वेबसाइट खोलें",
+    "copyShopLink": "लिंक कॉपी करें",
+    "shopLinkCopied": "कॉपी हुआ: {{url}}",
     "newOrder": "नया ऑनलाइन ऑर्डर आया!",
     "tab": {
       "open": "चालू",
@@ -1819,7 +1857,13 @@
     "tabs": {
       "campaigns": "कैंपेन",
       "settings": "सेटिंग",
-      "log": "संदेश लॉग"
+      "log": "संदेश लॉग",
+      "templates": "टेम्पलेट",
+      "setup": "शुरू करें",
+      "inbox": "इनबॉक्स",
+      "overview": "ओवरव्यू",
+      "setupDone": "सेटअप",
+      "shopify": "Shopify"
     },
     "campaign": "कैंपेन",
     "audience": "किसे भेजें",
@@ -1833,7 +1877,8 @@
       "all": "सहमति देने वाले सभी ग्राहक",
       "due": "जिन पर बकाया है",
       "inactive": "{{days}} दिन से नहीं आए",
-      "recent": "पिछले {{days}} दिन में आए"
+      "recent": "पिछले {{days}} दिन में आए",
+      "upload": "कॉन्टैक्ट इम्पोर्ट करें (CSV / Excel)"
     },
     "status": {
       "draft": "तैयार",
@@ -1856,7 +1901,10 @@
       "total": "कुल",
       "sent": "भेजे",
       "skipped": "छोड़े",
-      "failed": "विफल"
+      "failed": "विफल",
+      "delivered": "पहुंचा",
+      "read": "पढ़ा",
+      "replied": "जवाब"
     },
     "tapQueueHelp": "Send दबाएँ: व्हाट्सऐप में इस ग्राहक का संदेश तैयार खुलेगा। व्हाट्सऐप में Send दबाएँ, वापस आएँ, और अगला दबाएँ।",
     "send": "भेजें",
@@ -1920,6 +1968,444 @@
     "consentHint": "तभी टिक करें जब ग्राहक ने हाँ कहा हो। कैंपेन सिर्फ़ इन्हीं को जाते हैं।",
     "billSent": "बिल व्हाट्सऐप पर भेज दिया।",
     "billFailed": "अपने आप भेजना विफल ({{error}})। व्हाट्सऐप खोल रहे हैं।",
-    "sendBillHint": "यह बिल ग्राहक को व्हाट्सऐप पर भेजें"
+    "sendBillHint": "यह बिल ग्राहक को व्हाट्सऐप पर भेजें",
+    "useTemplate": "सेव किए टेम्पलेट से शुरू करें",
+    "useTemplateHint": "नीचे संदेश भर जाएगा; इस कैंपेन के लिए आप उसे बदल सकते हैं।",
+    "writeOwn": "— नया संदेश लिखें —",
+    "templatesNote": "बार-बार भेजे जाने वाले संदेश सेव करें, फिर कैंपेन बनाते समय चुनें।",
+    "newTemplate": "नया टेम्पलेट",
+    "editTemplate": "टेम्पलेट बदलें",
+    "templateTitle": "टेम्पलेट का नाम",
+    "templateTitlePh": "जैसे त्योहार ऑफर",
+    "updated": "अपडेट",
+    "noTemplates": "अभी कोई टेम्पलेट सेव नहीं है।",
+    "noTemplatesHint": "टेम्पलेट टैब में टेम्पलेट बनाएं और कैंपेन में दोबारा इस्तेमाल करें।",
+    "templateSaved": "टेम्पलेट सेव हुआ।",
+    "templateDeleted": "टेम्पलेट हटाया गया।",
+    "deleteTemplate": "टेम्पलेट \"{{name}}\" हटाएं?",
+    "deleteTemplateBody": "इससे बने कैंपेन का संदेश वैसा ही रहेगा।",
+    "connectTitle": "अपना WhatsApp Business नंबर जोड़ें",
+    "connectHelp": "एक क्लिक: Facebook से लॉगिन करें, अपना बिज़नेस चुनें और OTP से नंबर वेरिफाई करें। कोई टोकन कॉपी नहीं करना।",
+    "connectButton": "WhatsApp जोड़ें",
+    "connectStep": {
+      "1": "उस Facebook अकाउंट से लॉगिन करें जो आपका बिज़नेस संभालता है।",
+      "2": "अपना WhatsApp Business अकाउंट और डिस्प्ले नाम बनाएं या चुनें।",
+      "3": "ऐसा नंबर डालें जो WhatsApp ऐप पर न चल रहा हो, और OTP डालें।"
+    },
+    "connectedTitle": "WhatsApp Business जुड़ गया",
+    "connected": "WhatsApp जुड़ गया: {{number}}",
+    "quality": "क्वालिटी: {{q}}",
+    "reconnect": "फिर से जोड़ें",
+    "disconnect": "डिस्कनेक्ट",
+    "disconnected": "WhatsApp डिस्कनेक्ट हुआ। अब बिल और कैंपेन टैप-टू-सेंड से जाएंगे।",
+    "disconnectTitle": "WhatsApp डिस्कनेक्ट करें?",
+    "disconnectBody": "ऑटोमैटिक बिल और कैंपेन बंद होंगे और ऐप टैप-टू-सेंड पर लौटेगा। नंबर आपके Meta अकाउंट में रहेगा; कभी भी फिर से जोड़ सकते हैं।",
+    "signupCancelled": "WhatsApp साइन-अप पूरा होने से पहले बंद हो गया। फिर से कोशिश के लिए WhatsApp जोड़ें दबाएं।",
+    "showManual": "API जानकारी खुद डालें (एडवांस्ड)",
+    "hideManual": "API जानकारी छुपाएं",
+    "tpl": {
+      "submitted": "मंज़ूरी के लिए Meta को भेजा गया। आमतौर पर कुछ मिनटों में (अधिकतम 24 घंटे) मंज़ूर होता है।",
+      "synced": "Meta से सिंक हुआ: {{updated}} अपडेट, {{imported}} इम्पोर्ट।",
+      "category": "कैटेगरी",
+      "categoryHint": "मार्केटिंग = ऑफर और प्रमोशन। यूटिलिटी = बिल, ऑर्डर, रिमाइंडर।",
+      "categories": {
+        "MARKETING": "मार्केटिंग",
+        "UTILITY": "यूटिलिटी"
+      },
+      "metaStatus": "WhatsApp स्टेटस",
+      "status": {
+        "DRAFT": "ड्राफ्ट",
+        "PENDING": "रिव्यू में",
+        "APPROVED": "मंज़ूर",
+        "REJECTED": "अस्वीकार",
+        "PAUSED": "रुका हुआ",
+        "DISABLED": "बंद"
+      },
+      "statusHelp": {
+        "PENDING": "Meta इस टेम्पलेट की जांच कर रहा है। जांच पूरी होने तक बदलाव नहीं हो सकता।",
+        "APPROVED": "Meta ने मंज़ूर किया: कैंपेन के लिए तैयार। मंज़ूर टेम्पलेट बदला नहीं जा सकता; बदलाव के लिए नया बनाएं।",
+        "REJECTED": "Meta ने अस्वीकार किया। टेक्स्ट ठीक करके फिर भेजें।",
+        "PAUSED": "ग्राहकों की शिकायत/ब्लॉक के कारण Meta ने रोका। सुधार कर फिर भेजें।",
+        "DISABLED": "कम क्वालिटी के कारण Meta ने बंद किया। नया टेम्पलेट बनाएं।"
+      },
+      "submit": "भेजें",
+      "all": "सभी",
+      "sync": "Meta से सिंक करें",
+      "manualNote": "टैप-टू-सेंड मोड: टेम्पलेट सेव किए संदेश हैं। Meta से मंज़ूरी और ऑटोमैटिक भेजने के लिए WhatsApp Business जोड़ें।",
+      "deleteMetaBody": "यह आपके WhatsApp Business अकाउंट से भी हट जाएगा। भेजे जा चुके कैंपेन का संदेश वैसा ही रहेगा।",
+      "newHelp": "एक बार लिखें, WhatsApp से मंज़ूर कराएं, फिर किसी भी कैंपेन में इस्तेमाल करें।",
+      "saveDraft": "ड्राफ्ट सेव करें",
+      "saveSubmit": "सेव करें और WhatsApp को भेजें",
+      "header": "हेडर",
+      "optional": "वैकल्पिक",
+      "none": "कोई नहीं",
+      "text": "टेक्स्ट",
+      "headerPh": "जैसे दिवाली मेगा सेल",
+      "body": "संदेश",
+      "bodyHint": "प्लेसहोल्डर जोड़ने के लिए टैप करें। संदेश प्लेसहोल्डर से शुरू या खत्म न करें (WhatsApp नियम)।",
+      "mapVariables": "हर प्लेसहोल्डर में भरें",
+      "vars": {
+        "name": "ग्राहक का नाम",
+        "shop": "दुकान का नाम",
+        "due": "बकाया राशि",
+        "phone": "ग्राहक मोबाइल",
+        "bill_no": "बिल नंबर",
+        "amount": "बिल राशि",
+        "date": "बिल तारीख",
+        "link": "बिल लिंक",
+        "order_no": "ऑर्डर नंबर",
+        "items": "ऑर्डर आइटम"
+      },
+      "footer": "फुटर",
+      "footerPh": "जैसे ऑफर बंद करने के लिए STOP लिखें",
+      "buttons": "बटन",
+      "addButton": "बटन जोड़ें",
+      "btn": {
+        "QUICK_REPLY": "क्विक रिप्लाई",
+        "URL": "वेबसाइट खोलें",
+        "PHONE_NUMBER": "कॉल करें"
+      },
+      "buttonText": "बटन टेक्स्ट",
+      "metaName": "WhatsApp टेम्पलेट ID",
+      "metaNameHint": "छोटे अक्षर, अंक और _। खाली छोड़ने पर नाम से अपने आप बनेगा।",
+      "previewNote": "सैंपल वैल्यू के साथ प्रीव्यू। ग्राहकों को उनका नाम और राशि दिखेगी।",
+      "imageBanner": "इमेज बैनर",
+      "bannerUpload": "बैनर इमेज अपलोड करें",
+      "bannerChange": "बैनर इमेज बदलें",
+      "bannerHint": "JPG या PNG, 5 MB तक। सबसे अच्छा साइज़ 800 × 418 px (चौड़ा)।",
+      "bannerAfterApproval": "मंज़ूरी के बाद भी आप बैनर कभी भी बदल सकते हैं।",
+      "bannerType": "JPG या PNG इमेज इस्तेमाल करें।",
+      "bannerSize": "बैनर 5 MB या उससे छोटा होना चाहिए।",
+      "fixHighlighted": "WhatsApp ने यह टेम्पलेट स्वीकार नहीं किया। नीचे लाल रंग में दिखाया हिस्सा ठीक करें।"
+    },
+    "steps": {
+      "details": "कैंपेन जानकारी",
+      "audience": "ग्राहक",
+      "message": "संदेश"
+    },
+    "noApprovedTemplates": "अभी कोई मंज़ूर टेम्पलेट नहीं। कैंपेन के लिए WhatsApp सिर्फ मंज़ूर टेम्पलेट की अनुमति देता है।",
+    "goTemplates": "टेम्पलेट बनाएं",
+    "approvedTemplate": "मंज़ूर टेम्पलेट",
+    "approvedTemplateHint": "हर ग्राहक के लिए प्लेसहोल्डर अपने आप भरेंगे।",
+    "pickTemplate": "— टेम्पलेट चुनें —",
+    "pickTemplateToPreview": "संदेश का प्रीव्यू देखने के लिए टेम्पलेट चुनें।",
+    "webhook": {
+      "title": "डिलीवरी रिपोर्ट और जवाब (वेबहुक)",
+      "help": "अपने Meta ऐप → WhatsApp → Configuration → Webhook में ये दोनों वैल्यू डालें, फिर नीचे दिए फ़ील्ड सब्सक्राइब करें।",
+      "url": "कॉलबैक URL",
+      "token": "वेरिफाई टोकन",
+      "copy": "कॉपी",
+      "copied": "कॉपी हुआ।",
+      "fields": "सब्सक्राइब करें: messages, message_template_status_update.",
+      "appSecret": "Meta ऐप सीक्रेट",
+      "appSecretHint": "Meta ऐप → App settings → Basic से। रिपोर्ट सच में Meta से आई है यह जांचने के लिए।",
+      "automatic": "इस कनेक्शन पर डिलीवरी रिपोर्ट, पढ़ने की सूचना, जवाब और टेम्पलेट मंज़ूरी अपने आप आती हैं।"
+    },
+    "ob": {
+      "title": "अपनी दुकान के लिए WhatsApp सेट करें",
+      "subtitle": "ये स्टेप यहीं पूरे करें। लगभग 10 मिनट लगते हैं।",
+      "allDone": "WhatsApp तैयार है",
+      "allDoneHelp": "बिल अपने आप जाएंगे और आप ग्राहकों को ऑफर भेज सकते हैं।",
+      "progress": "{{total}} में से {{done}} पूरे",
+      "firstCampaign": "पहला कैंपेन भेजें",
+      "waiting": "WhatsApp मंज़ूरी का इंतज़ार (आमतौर पर कुछ मिनट)। यह पेज अपने आप अपडेट होगा।",
+      "tryAgain": "ठीक करके फिर भेजें",
+      "connect": {
+        "title": "अपना WhatsApp Business नंबर जोड़ें",
+        "help": "पॉपअप में Facebook से लॉगिन करें, अपना बिज़नेस चुनें और OTP से नंबर वेरिफाई करें।",
+        "notReady": "वन-क्लिक कनेक्ट अभी चालू नहीं है। कृपया सपोर्ट से संपर्क करें।",
+        "notReadyAdmin": "वन-क्लिक कनेक्ट के लिए Platform पेज पर Meta ऐप की जानकारी चाहिए।",
+        "openPlatform": "Platform → WhatsApp खोलें",
+        "manual": "API जानकारी से जोड़ें"
+      },
+      "test": {
+        "title": "टेस्ट संदेश भेजें",
+        "help": "कनेक्शन जांचने के लिए अपने मोबाइल पर WhatsApp का 'Hello World' भेजें।"
+      },
+      "bill": {
+        "title": "बिल WhatsApp पर अपने आप भेजें",
+        "help": "एक क्लिक से आपकी भाषा में बिल संदेश बनेगा और मंज़ूरी के लिए WhatsApp को जाएगा। मंज़ूरी के बाद मोबाइल नंबर वाला हर बिल अपने आप जाएगा।",
+        "action": "बिल संदेश सेट करें"
+      },
+      "templates": {
+        "title": "ऑफर टेम्पलेट मंज़ूर कराएं",
+        "help": "एक क्लिक से त्योहार ऑफर, 'हम आपको याद करते हैं' और भुगतान रिमाइंडर बनकर मंज़ूरी के लिए जाएंगे।",
+        "count": "{{approved}} मंज़ूर · {{pending}} रिव्यू में",
+        "action": "3 तैयार टेम्पलेट बनाएं",
+        "own": "खुद लिखें"
+      },
+      "customers": {
+        "title": "WhatsApp के लिए सहमत ग्राहक",
+        "help": "ऑफर सिर्फ उन्हीं ग्राहकों को जाते हैं जिन्होंने हाँ कहा। ग्राहक की जानकारी में 'WhatsApp संदेशों के लिए सहमत' टिक करें।",
+        "count": "{{total}} में से {{agreed}} ग्राहक सहमत",
+        "action": "ग्राहक खोलें"
+      },
+      "payment": {
+        "title": "WhatsApp के लिए भुगतान तरीका जोड़ें",
+        "help": "WhatsApp हर संदेश का शुल्क लेता है (ऑफर लगभग ₹0.80, बिल ₹0.12; 24 घंटे में जवाब मुफ्त)। अपने WhatsApp अकाउंट में एक बार कार्ड या UPI ऑटोपे जोड़ें।",
+        "open": "WhatsApp बिलिंग खोलें",
+        "confirm": "मैंने भुगतान तरीका जोड़ दिया है"
+      }
+    },
+    "inbox": {
+      "notConnected": "ग्राहकों से यहाँ चैट करने के लिए WhatsApp Business जोड़ें।",
+      "notConnectedHint": "बिल और ऑफर पर ग्राहकों के जवाब इस इनबॉक्स में दिखेंगे।",
+      "search": "नाम, नंबर या संदेश खोजें",
+      "newChat": "नई चैट",
+      "newChatHelp": "किसी भी मोबाइल नंबर से चैट शुरू करें।",
+      "startChat": "चैट शुरू करें",
+      "filters": {
+        "open": "खुली",
+        "unread": "अनपढ़ी",
+        "mine": "मेरी",
+        "resolved": "हल हुई"
+      },
+      "empty": "अभी कोई चैट नहीं। ग्राहकों के जवाब यहाँ अपने आप आएंगे।",
+      "pick": "पढ़ने और जवाब देने के लिए बाईं ओर से चैट चुनें।",
+      "assignedTo": "{{name}} को सौंपी",
+      "assignMe": "मुझे सौंपें",
+      "unassign": "हटाएं",
+      "resolve": "हल हुई",
+      "reopen": "फिर खोलें",
+      "noMessages": "अभी कोई संदेश नहीं।",
+      "template": "टेम्पलेट",
+      "type": "संदेश लिखें (भेजने के लिए Enter, नई लाइन के लिए Shift+Enter)",
+      "sendTemplate": "टेम्पलेट भेजें",
+      "windowLeft_one": "आप {{count}} घंटे और खुलकर जवाब दे सकते हैं।",
+      "windowLeft_other": "आप {{count}} घंटे और खुलकर जवाब दे सकते हैं।",
+      "windowClosed": "ग्राहक के आखिरी संदेश को 24 घंटे से ज़्यादा हुए: अब WhatsApp सिर्फ मंज़ूर टेम्पलेट की अनुमति देता है।",
+      "chats": "चैट",
+      "noMatch": "खोज से कोई चैट नहीं मिली।",
+      "welcomeTitle": "आपका WhatsApp इनबॉक्स",
+      "tip24h": "ग्राहक के संदेश के बाद 24 घंटे तक आप खुलकर जवाब दे सकते हैं।",
+      "tipTemplate": "24 घंटे के बाद मंज़ूर टेम्पलेट से चैट फिर शुरू करें।",
+      "tipAssign": "चैट खुद को सौंपें ताकि हर ग्राहक को जवाब मिले।",
+      "windowChip_one": "जवाब समय · {{count}} घंटा बाकी",
+      "windowChip_other": "जवाब समय · {{count}} घंटे बाकी",
+      "templateOnly": "सिर्फ टेम्पलेट",
+      "details": "ग्राहक जानकारी",
+      "optedIn": "WhatsApp के लिए सहमत",
+      "notOptedIn": "सहमति नहीं",
+      "notCustomer": "अभी ग्राहक नहीं",
+      "due": "बकाया",
+      "spent": "कुल खरीद",
+      "bills": "बिल",
+      "lastVisit": "आखिरी विज़िट",
+      "customerSince": "ग्राहक कब से",
+      "messages": "संदेश",
+      "firstChat": "पहली चैट",
+      "assigned": "सौंपी गई"
+    },
+    "billTemplatePick": "मंज़ूर टेम्पलेट चुनें। बिल जानकारी के लिए उसमें {bill_no} {amount} {date} {link} लिखें।",
+    "notApprovedName": "मंज़ूर टेम्पलेट नहीं",
+    "crop": {
+      "title": "बैनर काटें और ठीक करें",
+      "help": "खिसकाने के लिए खींचें। पूरी तस्वीर दिखाने के लिए ज़ूम आउट करें; किनारों पर बैकग्राउंड रंग आएगा।",
+      "zoom": "ज़ूम",
+      "fit": "पूरी इमेज दिखाएं",
+      "rotate": "घुमाएं",
+      "background": "बैकग्राउंड",
+      "custom": "अपना रंग",
+      "apply": "यह बैनर इस्तेमाल करें",
+      "recrop": "काटें / ठीक करें"
+    },
+    "import": {
+      "drop": ".csv या .xlsx फ़ाइल चुनें या यहाँ छोड़ें",
+      "reading": "{{name}} पढ़ रहे हैं…",
+      "hint": "Phone (या Mobile) कॉलम ज़रूरी है; Name वैकल्पिक है। 5,000 कॉन्टैक्ट तक।",
+      "remove": "फ़ाइल हटाएं",
+      "valid": "सही नंबर",
+      "duplicates": "दोहराए हटाए",
+      "invalid": "गलत",
+      "columns": "फ़ोन कॉलम: {{phone}} · नाम कॉलम: {{name}}",
+      "showInvalid": "गलत पंक्तियाँ देखें",
+      "row": "पंक्ति {{row}}",
+      "sample": "सैंपल फ़ाइल डाउनलोड करें",
+      "consent": "इन लोगों ने हमसे WhatsApp संदेश पाने की सहमति दी है",
+      "consentHelp": "WhatsApp सिर्फ सहमति देने वालों को संदेश भेजने देता है। बिना सहमति भेजने पर नंबर ब्लॉक हो सकता है। STOP लिखने वालों को अपने आप छोड़ दिया जाता है।",
+      "ready_one": "{{count}} कॉन्टैक्ट को यह कैंपेन मिलेगा और वह ग्राहकों में सेव होगा।",
+      "ready_other": "{{count}} कॉन्टैक्ट को यह कैंपेन मिलेगा और वे ग्राहकों में सेव होंगे।"
+    },
+    "headline": "ग्राहकों से चैट, बिल भेजना और ऑफर चलाना, सब एक जगह से।",
+    "pill": {
+      "tapToSend": "टैप-टू-सेंड मोड",
+      "notConnected": "जुड़ा नहीं",
+      "quality": {
+        "high": "क्वालिटी: अच्छी",
+        "medium": "क्वालिटी: मध्यम",
+        "low": "क्वालिटी: कम"
+      }
+    },
+    "ov": {
+      "range": "समय सीमा",
+      "lastDays_one": "आज",
+      "lastDays_other": "पिछले {{count}} दिन",
+      "openInbox": "इनबॉक्स खोलें",
+      "manage": "संभालें",
+      "recent": "हाल के कैंपेन",
+      "viewAll": "सभी देखें",
+      "kpi": {
+        "sent": "भेजे गए संदेश",
+        "failed_one": "{{count}} असफल",
+        "failed_other": "{{count}} असफल",
+        "noFailed": "कोई असफल नहीं",
+        "delivered": "पहुंचे",
+        "ofSent": "{{total}} में से {{n}} भेजे",
+        "read": "पढ़े गए",
+        "ofDelivered": "{{total}} में से {{n}} पहुंचे",
+        "received": "ग्राहकों के संदेश",
+        "replyRate": "कैंपेन जवाब दर {{pct}}%"
+      },
+      "chart": {
+        "sent": "रोज़ भेजे गए संदेश",
+        "received": "रोज़ ग्राहकों के संदेश",
+        "subtitle": "पिछले {{count}} दिन",
+        "day": "दिन",
+        "series": "दिखाएं",
+        "messages_one": "{{count}} संदेश",
+        "messages_other": "{{count}} संदेश"
+      },
+      "funnel": {
+        "title": "कैंपेन फ़नल",
+        "subtitle": "पिछले {{count}} दिनों के सभी कैंपेन",
+        "audience": "ऑडियंस",
+        "stage": "चरण",
+        "people": "ग्राहक",
+        "empty": "इस अवधि में अभी कोई कैंपेन नहीं।"
+      },
+      "inbox": {
+        "waiting": "जवाब का इंतज़ार",
+        "open": "खुली चैट"
+      },
+      "contacts": {
+        "title": "कॉन्टैक्ट",
+        "import": "इम्पोर्ट",
+        "optedIn": "WhatsApp के लिए सहमत ({{total}} में से)",
+        "optedOut": "अनसब्सक्राइब"
+      }
+    },
+    "shop": {
+      "title": "Shopify + WhatsApp",
+      "subtitle": "छोड़े गए चेकआउट वापस पाएं और खरीदारों को WhatsApp पर अपडेट दें। ऑर्डर ऑनलाइन ऑर्डर में आते हैं।",
+      "f": {
+        "cart": "छोड़ा गया चेकआउट",
+        "cartText": "चेकआउट छोड़ने वालों को पूरा करने के लिंक के साथ रिमाइंडर।",
+        "order": "ऑर्डर कन्फर्मेशन",
+        "orderText": "हर नए ऑर्डर पर ट्रैकिंग लिंक के साथ WhatsApp कन्फर्मेशन।",
+        "shipped": "ऑर्डर भेजा गया",
+        "shippedText": "Shopify में ऑर्डर फुलफिल करने पर ग्राहक को ट्रैकिंग लिंक।"
+      },
+      "connectTitle": "अपना Shopify स्टोर जोड़ें",
+      "connectHelp": "आपके बनाए Shopify ऐप की जानकारी डालें (दाईं ओर के स्टेप देखें)।",
+      "needPublic": "Shopify इस कंप्यूटर तक नहीं पहुंच सकता: ऑर्डर {{url}} पर भेजे जाएंगे। backend\\.env में FRONTEND_URL को अपना सार्वजनिक https पता (टेस्टिंग में टनल) करें, बैकएंड रीस्टार्ट करें, फिर जोड़ें।",
+      "domain": "स्टोर पता",
+      "domainHint": "आपके Shopify admin के वेब पते में: admin.shopify.com/store/your-store का मतलब your-store.myshopify.com। वह admin पता भी पेस्ट कर सकते हैं।",
+      "token": "Admin API access token",
+      "secret": "API secret key",
+      "secretHint": "यह जांचने के लिए कि ऑर्डर डेटा सच में Shopify से आया है",
+      "store": "ऑर्डर किस ब्रांच में",
+      "storeHint": "वह ब्रांच जिसका स्टाफ Shopify ऑर्डर संभालता है",
+      "connect": "Shopify जोड़ें",
+      "connected": "Shopify जुड़ गया। नए चेकआउट और ऑर्डर यहाँ दिखेंगे।",
+      "guideTitle": "Shopify ऐप बनाएं (5 मिनट)",
+      "guideHelp": "Shopify के Dev Dashboard में एक बार करना है।",
+      "guide": {
+        "1": "dev.shopify.com → Apps → Create app खोलें, नाम Sharp ERP रखें।",
+        "2": "Versions → नया वर्ज़न: Access → Scopes में नीचे दी अनुमतियाँ जोड़ें, फिर Release करें।",
+        "3": "Overview → Install app, और अपना स्टोर (Shuddhayu Oils) चुनें।",
+        "4": "Settings → Credentials: Client ID और Client secret (shpss_…) कॉपी करें।",
+        "5": "इन्हें अपने स्टोर के .myshopify.com पते के साथ यहाँ डालें।",
+        "6": "जोड़ें दबाएं। Sharp ERP खुद access token लेगा और रोज़ रिन्यू करेगा।"
+      },
+      "live": "चालू",
+      "lastEvent": "आखिरी अपडेट {{when}}",
+      "noEvents": "पहले चेकआउट या ऑर्डर का इंतज़ार",
+      "openAdmin": "Shopify admin",
+      "needWhatsApp": "ये संदेश भेजने के लिए WhatsApp Business जोड़ें (शुरू करें)।",
+      "st": {
+        "abandoned": "छोड़े गए चेकआउट",
+        "waiting_one": "{{count}} रिमाइंडर बाकी",
+        "waiting_other": "{{count}} रिमाइंडर बाकी",
+        "reminded": "भेजे गए रिमाइंडर",
+        "lastDays": "पिछले {{count}} दिन",
+        "recovered": "वापस मिले कार्ट",
+        "orders": "Shopify ऑर्डर"
+      },
+      "templatesPrompt": "Shopify के लिए तीन तैयार WhatsApp टेम्पलेट एक क्लिक में बनाएं।",
+      "makeTemplates": "टेम्पलेट बनाएं",
+      "cartHelp": "तय समय में खरीद न करने पर एक बार भेजा जाता है।",
+      "orderHelp": "ऑर्डर होने पर भेजा जाता है।",
+      "shippedHelp": "Shopify में ऑर्डर फुलफिल करने पर भेजा जाता है।",
+      "delay": "कितनी देर बाद",
+      "minutes_one": "{{count}} मिनट",
+      "minutes_other": "{{count}} मिनट",
+      "hours_one": "{{count}} घंटा",
+      "hours_other": "{{count}} घंटे",
+      "marketingOnly": "सिर्फ मार्केटिंग स्वीकार करने वाले ग्राहक",
+      "marketingOnlyHelp": "आपके WhatsApp नंबर के लिए सबसे सुरक्षित: Shopify चेकआउट पर पूछता है।",
+      "template": "WhatsApp टेम्पलेट",
+      "waitApproval": "WhatsApp की मंज़ूरी के बाद भेजा जाएगा।",
+      "recentCheckouts": "हाल के चेकआउट",
+      "recentCheckoutsHelp": "जिन ग्राहकों ने चेकआउट शुरू कर जानकारी डाली।",
+      "recentOrders": "हाल के Shopify ऑर्डर",
+      "recentOrdersHelp": "स्टाफ के लिए ऑनलाइन ऑर्डर में भी दिखते हैं।",
+      "noCheckouts": "अभी कोई चेकआउट नहीं।",
+      "noOrders": "अभी कोई ऑर्डर नहीं।",
+      "guest": "गेस्ट",
+      "cb": {
+        "recovered": "वापस मिला",
+        "bought": "खरीदा",
+        "reminded": "रिमाइंडर गया",
+        "failed": "असफल",
+        "skipped": "छोड़ा",
+        "noPhone": "फ़ोन नहीं",
+        "waiting": "इंतज़ार"
+      },
+      "ms": {
+        "sent": "भेजा",
+        "failed": "असफल",
+        "skipped": "छोड़ा"
+      },
+      "confirmation": "कन्फर्मेशन",
+      "shippedMsg": "भेजा गया",
+      "unmatched": "आपके कैटलॉग में नहीं: {{items}}। Sharp ERP में प्रोडक्ट पर वही SKU डालें ताकि आगे के ऑर्डर मिलें।",
+      "jobsNote": "Sharp ERP खुला रहने पर रिमाइंडर हर मिनट जाते हैं। सर्वर पर चलाएं: python manage.py run_whatsapp_jobs",
+      "disconnectTitle": "Shopify डिस्कनेक्ट करें?",
+      "disconnectBody": "रिमाइंडर और ऑर्डर संदेश बंद होंगे। पुराने ऑर्डर ऑनलाइन ऑर्डर में रहेंगे।",
+      "domainWrong": "यह आपकी अपनी वेबसाइट का डोमेन लगता है। .myshopify.com पता डालें (या Shopify admin का पता पेस्ट करें)।",
+      "clientId": "Client ID",
+      "clientIdHint": "Dev Dashboard → आपका ऐप → Settings → Credentials",
+      "clientSecret": "Client secret",
+      "secretFormat": "Client secret shpss_ से शुरू होता है। देखें कि यहाँ Client ID तो नहीं डाला।",
+      "swapped": "यह Client secret (shpss_…) है। इसे Client secret बॉक्स में डालें, और यहाँ Client ID।",
+      "useToken": "ऐप Shopify admin (Develop apps) में बनाया है और shpat_ टोकन है? वह इस्तेमाल करें",
+      "useClient": "Client ID + Client secret (Dev Dashboard ऐप) इस्तेमाल करें",
+      "recheck": "अनुमतियाँ फिर जांचें",
+      "recheckOk": "Shopify की सभी सूचनाएं सेट हो गईं।"
+    },
+    "gk": {
+      "title": "GoKwik चेकआउट: छोड़े गए कार्ट",
+      "help": "GoKwik इस्तेमाल करते हैं? उसके छोड़े गए कार्ट यहाँ आएंगे और वही WhatsApp रिमाइंडर जाएगा।",
+      "on": "GoKwik जोड़ें",
+      "off": "GoKwik हटाएं",
+      "receiving": "डेटा आ रहा है",
+      "waiting": "GoKwik का इंतज़ार",
+      "needPublic": "GoKwik अभी इस कंप्यूटर तक नहीं पहुंच सकता: backend\\.env में FRONTEND_URL को सार्वजनिक https पता करें और बैकएंड रीस्टार्ट करें।",
+      "url": "Webhook URL",
+      "headerName": "Header name",
+      "headerValue": "Header value (गुप्त key)",
+      "lastEvent": "GoKwik से आखिरी डेटा: {{when}}",
+      "noEvent": "अभी कुछ नहीं आया। GoKwik में Send test दबाएं, या छोड़े गए कार्ट का इंतज़ार करें।",
+      "lastData": "GoKwik का भेजा आखिरी डेटा देखें",
+      "step": {
+        "1": "GoKwik डैशबोर्ड → Checkout settings → Integrations → Abandoned Cart Configure Webhooks।",
+        "2": "Provider: Custom। Webhook URL पेस्ट करें।",
+        "3": "Add Header: नाम X-API-KEY, value = यहाँ की गुप्त key।",
+        "4": "Send test दबाएं (यहाँ दिखना चाहिए), फिर Save Changes।",
+        "5": "'Send Abandoned Checkouts to Shopify' बंद रखें: GoKwik दोनों में से एक ही चलाने देता है।"
+      },
+      "offTitle": "GoKwik हटाएं?",
+      "offBody": "मौजूदा key काम करना बंद कर देगी; GoKwik के कार्ट नहीं आएंगे। नई key से फिर जोड़ सकते हैं।"
+    }
   }
 }

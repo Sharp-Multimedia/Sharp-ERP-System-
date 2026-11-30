@@ -3,25 +3,23 @@ import { useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
 
+import { DEMO_VIDEO } from "./siteConfig";
 import { Container, Reveal, SectionTitle } from "./ui";
-
-const VIDEO_SRC = "/video/xspert-erp-demo.mp4";
-const VIDEO_POSTER = "/video/xspert-erp-demo-poster.jpg";
 
 // Start times (seconds) match the captions burned into the video.
 const CHAPTERS: { t: number; title: string; text: string }[] = [
   { t: 0, title: "Introduction", text: "What Sharp ERP covers" },
-  { t: 12.4, title: "Sign in", text: "Separate logins for owner, manager and cashier" },
-  { t: 17.5, title: "Owner dashboard", text: "Today's sales, bills and alerts" },
-  { t: 27.5, title: "GST billing at the counter", text: "Search, add items, take payment, print the bill" },
-  { t: 55.2, title: "Sales history", text: "Find, reprint or correct any bill" },
-  { t: 60.0, title: "Products", text: "MRP, GST, HSN, barcodes, Excel import" },
-  { t: 64.8, title: "Inventory", text: "Live stock and low-stock alerts" },
-  { t: 71.7, title: "Reorder list", text: "What to buy next from suppliers" },
-  { t: 76.7, title: "Customers & udhaar", text: "Bills and credit dues per customer" },
-  { t: 82.5, title: "Attendance & payroll", text: "Fingerprint machine and payslips" },
-  { t: 93.4, title: "Reports", text: "Busy hours, top products, margins" },
-  { t: 104.9, title: "Hindi & Marathi", text: "Each person picks their language" },
+  { t: 17.2, title: "Sign in", text: "Separate logins for owner, manager and cashier" },
+  { t: 25.1, title: "Owner dashboard", text: "Today's sales, bills and cash in the drawer" },
+  { t: 33.8, title: "GST billing at the counter", text: "Scan or search, take payment, print the bill" },
+  { t: 57.6, title: "Sales history", text: "Find, reprint or correct any bill" },
+  { t: 66.6, title: "Products", text: "MRP, GST, HSN, barcodes, Excel import" },
+  { t: 77.8, title: "Inventory", text: "Live stock and low-stock alerts" },
+  { t: 86.3, title: "Reorder list", text: "What to buy next from suppliers" },
+  { t: 94.9, title: "Customers & udhaar", text: "Purchases, points and credit dues" },
+  { t: 102.3, title: "Attendance & payroll", text: "Fingerprint machine and monthly salary" },
+  { t: 111.2, title: "Reports", text: "Sales, margins, busy hours and top products" },
+  { t: 120.1, title: "Hindi & Marathi", text: "Each person picks their language" },
 ];
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -41,6 +39,8 @@ export function VideoDemo() {
     void v.play().catch(() => {});
   };
 
+  if (!DEMO_VIDEO) return null;
+
   return (
     <section id="demo" className="scroll-mt-16 bg-ink py-24 text-white sm:py-28">
       <Container className="xl:max-w-7xl">
@@ -56,8 +56,8 @@ export function VideoDemo() {
               <video
                 ref={videoRef}
                 className="aspect-video w-full"
-                src={VIDEO_SRC}
-                poster={VIDEO_POSTER}
+                src={DEMO_VIDEO.src}
+                poster={DEMO_VIDEO.poster}
                 preload="none"
                 playsInline
                 controls={started}

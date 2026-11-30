@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/format";
 
 import { useIsCounterUser } from "./counterMode";
 
-const HIDE_KEY = "xspert.trialBanner.hidden";
+const HIDE_KEY = "sharp.trialBanner.hidden";
 
 /**
  * Free-trial countdown shown above every screen for owners and managers.

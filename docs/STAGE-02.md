@@ -60,7 +60,7 @@ reset lifecycle; session revocation; audit immutability and redaction.
 
 - **Not yet verified on PostgreSQL.** All tests ran on SQLite because no database credentials
   were available. Set `TEST_DATABASE_URL` and re-run before Stage 4/5.
-- **Logo not supplied.** A text wordmark is shown until `frontend/public/brand/xspert-logo.png`
+- **Logo not supplied.** A text wordmark is shown until `frontend/public/brand/sharp-logo.png`
   exists. The favicon is a plain orange square placeholder.
 - **Global product search and the notification centre** are not in the top bar yet. They need
   the catalogue (Stage 3) and an alerts source (Stage 7), and were left out rather than shipped

@@ -41,7 +41,9 @@
     "download": "Download",
     "name": "Name",
     "code": "Code",
-    "saved": "Saved."
+    "saved": "Saved.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -49,7 +51,8 @@
     "forbidden": "You do not have permission to view this.",
     "notFound": "We could not find what you were looking for.",
     "loadFailed": "Could not load this data.",
-    "noAccess": "No access"
+    "noAccess": "No access",
+    "screenCrashed": "Something went wrong on this screen. Please share this message with support:"
   },
   "validation": {
     "required": "This field is required.",
@@ -1118,7 +1121,8 @@
       "overview": "Overview",
       "leads": "Leads",
       "traffic": "Website traffic",
-      "businesses": "Businesses"
+      "businesses": "Businesses",
+      "whatsapp": "WhatsApp"
     },
     "leads": {
       "title": "Website leads",
@@ -1212,6 +1216,37 @@
       "markDue": "Mark payment due",
       "cancel": "Cancel subscription",
       "cancelConfirm": "Cancel the subscription of {{name}}? You can reactivate it later."
+    },
+    "whatsapp": {
+      "saved": "Meta app settings saved.",
+      "checks": {
+        "app": "App ID & secret saved",
+        "oneClick": "One-click connect switched on",
+        "webhook": "Webhook verified by Meta",
+        "events": "Receiving events from Meta"
+      },
+      "connected": "{{count}} businesses connected with one click.",
+      "appTitle": "Meta app",
+      "appHelp": "Your company's Meta app. Every business connects through it with one click. Saved here; no server files to edit.",
+      "secretHint": "From App settings → Basic. Never shown again after saving.",
+      "configId": "Configuration ID",
+      "configIdHint": "Facebook Login for Business → Configurations (WhatsApp Embedded Signup).",
+      "version": "Graph API version",
+      "versionHint": "Leave empty for the default.",
+      "check": "Check with Meta",
+      "checkOk": "Meta accepted the App ID and secret: {{name}}.",
+      "webhookHelp": "Paste these in your Meta app → WhatsApp → Configuration → Webhook. Every connected business's delivery reports and replies come here.",
+      "newToken": "Make a new verify token",
+      "guideTitle": "One-time setup on Meta",
+      "guideHelp": "Done once by you for the whole platform. Shops never need to visit Meta.",
+      "guide": {
+        "1": "Create an app (type Business) and add the WhatsApp product. Paste its App ID and App secret here.",
+        "2": "Add Facebook Login for Business → Settings: turn on 'Login with the JavaScript SDK' and add {{domain}} to Allowed domains.",
+        "3": "Facebook Login for Business → Configurations → create one from the 'WhatsApp Embedded Signup' template. Paste its Configuration ID here.",
+        "4": "WhatsApp → Configuration → Webhook: paste the Callback URL and Verify token from this page, verify, then subscribe to messages and message_template_status_update.",
+        "5": "App settings → Basic: add privacy policy URL, icon and category, then switch the app to Live.",
+        "6": "Verify your business and request Advanced access to whatsapp_business_management and whatsapp_business_messaging. Until approved only people with a role on the app can connect."
+      }
     }
   },
   "hr": {
@@ -1724,6 +1759,9 @@
   "onlineOrders": {
     "title": "Online orders",
     "subtitle": "Orders customers placed from the customer app.",
+    "openShop": "Open customer website",
+    "copyShopLink": "Copy link",
+    "shopLinkCopied": "Copied: {{url}}",
     "newOrder": "New online order received!",
     "tab": {
       "open": "Open",
@@ -1819,7 +1857,13 @@
     "tabs": {
       "campaigns": "Campaigns",
       "settings": "Settings",
-      "log": "Message log"
+      "log": "Message log",
+      "templates": "Templates",
+      "setup": "Get started",
+      "inbox": "Inbox",
+      "overview": "Overview",
+      "setupDone": "Setup",
+      "shopify": "Shopify"
     },
     "campaign": "Campaign",
     "audience": "Audience",
@@ -1833,7 +1877,8 @@
       "all": "All customers who agreed",
       "due": "Customers with money due",
       "inactive": "Not visited in {{days}} days",
-      "recent": "Visited in the last {{days}} days"
+      "recent": "Visited in the last {{days}} days",
+      "upload": "Import contacts (CSV / Excel)"
     },
     "status": {
       "draft": "Ready",
@@ -1856,7 +1901,10 @@
       "total": "Total",
       "sent": "Sent",
       "skipped": "Skipped",
-      "failed": "Failed"
+      "failed": "Failed",
+      "delivered": "Delivered",
+      "read": "Read",
+      "replied": "Replied"
     },
     "tapQueueHelp": "Tap Send: WhatsApp opens with this customer's message ready. Press Send in WhatsApp, come back, and tap the next one.",
     "send": "Send",
@@ -1920,6 +1968,444 @@
     "consentHint": "Only tick this if the customer said yes. Campaigns go only to these customers.",
     "billSent": "Bill sent on WhatsApp.",
     "billFailed": "Automatic send failed ({{error}}). Opening WhatsApp instead.",
-    "sendBillHint": "Send this bill to the customer on WhatsApp"
+    "sendBillHint": "Send this bill to the customer on WhatsApp",
+    "useTemplate": "Start from a saved template",
+    "useTemplateHint": "Fills in the message below; you can still change it for this campaign.",
+    "writeOwn": "— Write a new message —",
+    "templatesNote": "Save messages you send often, then pick one when creating a campaign.",
+    "newTemplate": "New template",
+    "editTemplate": "Edit template",
+    "templateTitle": "Template name",
+    "templateTitlePh": "e.g. Festival offer",
+    "updated": "Updated",
+    "noTemplates": "No saved templates yet.",
+    "noTemplatesHint": "Create templates in the Templates tab to reuse messages across campaigns.",
+    "templateSaved": "Template saved.",
+    "templateDeleted": "Template deleted.",
+    "deleteTemplate": "Delete template \"{{name}}\"?",
+    "deleteTemplateBody": "Campaigns already created from it keep their message.",
+    "connectTitle": "Connect your WhatsApp Business number",
+    "connectHelp": "One click: log in with Facebook, choose your business and verify your number with an OTP. No tokens to copy.",
+    "connectButton": "Connect WhatsApp",
+    "connectStep": {
+      "1": "Log in with the Facebook account that manages your business.",
+      "2": "Create or pick your WhatsApp Business account and display name.",
+      "3": "Add a number not used on the WhatsApp app and enter the OTP."
+    },
+    "connectedTitle": "WhatsApp Business connected",
+    "connected": "WhatsApp connected: {{number}}",
+    "quality": "Quality: {{q}}",
+    "reconnect": "Reconnect",
+    "disconnect": "Disconnect",
+    "disconnected": "WhatsApp disconnected. Bills and campaigns use tap-to-send now.",
+    "disconnectTitle": "Disconnect WhatsApp?",
+    "disconnectBody": "Automatic bills and campaigns stop and the app goes back to tap-to-send. Your number stays in your Meta account; you can connect again any time.",
+    "signupCancelled": "WhatsApp sign-up was closed before it finished. Click Connect WhatsApp to try again.",
+    "showManual": "Enter the API details manually instead (advanced)",
+    "hideManual": "Hide manual API details",
+    "tpl": {
+      "submitted": "Sent to Meta for approval. Usually approved within minutes (max 24 hours).",
+      "synced": "Synced with Meta: {{updated}} updated, {{imported}} imported.",
+      "category": "Category",
+      "categoryHint": "Marketing = offers & promotions. Utility = bills, orders, reminders.",
+      "categories": {
+        "MARKETING": "Marketing",
+        "UTILITY": "Utility"
+      },
+      "metaStatus": "WhatsApp status",
+      "status": {
+        "DRAFT": "Draft",
+        "PENDING": "In review",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "PAUSED": "Paused",
+        "DISABLED": "Disabled"
+      },
+      "statusHelp": {
+        "PENDING": "Meta is reviewing this template. It can't be changed until the review is done.",
+        "APPROVED": "Approved by Meta: ready for campaigns. Approved templates can't be edited; create a new one to change the text.",
+        "REJECTED": "Rejected by Meta. Fix the text and submit again.",
+        "PAUSED": "Paused by Meta because customers reported or blocked it. Improve it and submit again.",
+        "DISABLED": "Disabled by Meta after repeated low quality. Create a new template."
+      },
+      "submit": "Submit",
+      "all": "All",
+      "sync": "Sync from Meta",
+      "manualNote": "Tap-to-send mode: templates are saved messages. Connect WhatsApp Business to get them approved by Meta and send automatically.",
+      "deleteMetaBody": "It will also be deleted from your WhatsApp Business account. Campaigns already sent keep their message.",
+      "newHelp": "Write it once, get it approved by WhatsApp, then reuse it in any campaign.",
+      "saveDraft": "Save draft",
+      "saveSubmit": "Save & submit to WhatsApp",
+      "header": "Header",
+      "optional": "optional",
+      "none": "None",
+      "text": "Text",
+      "headerPh": "e.g. Diwali Mega Sale",
+      "body": "Message",
+      "bodyHint": "Tap a placeholder to add it. Don't start or end the message with a placeholder (WhatsApp rule).",
+      "mapVariables": "Fill each placeholder with",
+      "vars": {
+        "name": "Customer name",
+        "shop": "Shop name",
+        "due": "Amount due",
+        "phone": "Customer mobile",
+        "bill_no": "Bill number",
+        "amount": "Bill amount",
+        "date": "Bill date",
+        "link": "Bill link",
+        "order_no": "Order number",
+        "items": "Order items"
+      },
+      "footer": "Footer",
+      "footerPh": "e.g. Reply STOP to unsubscribe",
+      "buttons": "Buttons",
+      "addButton": "Add button",
+      "btn": {
+        "QUICK_REPLY": "Quick reply",
+        "URL": "Visit website",
+        "PHONE_NUMBER": "Call phone"
+      },
+      "buttonText": "Button text",
+      "metaName": "WhatsApp template ID",
+      "metaNameHint": "Lowercase letters, numbers and _. Filled automatically from the name if left empty.",
+      "previewNote": "Preview with sample values. Customers see their own name and amounts.",
+      "imageBanner": "Image banner",
+      "bannerUpload": "Upload banner image",
+      "bannerChange": "Change banner image",
+      "bannerHint": "JPG or PNG, up to 5 MB. Best size 800 × 418 px (wide).",
+      "bannerAfterApproval": "You can change the banner any time, even after approval.",
+      "bannerType": "Use a JPG or PNG image.",
+      "bannerSize": "The banner must be 5 MB or smaller.",
+      "fixHighlighted": "WhatsApp could not accept this template. Fix the part highlighted in red below."
+    },
+    "steps": {
+      "details": "Campaign details",
+      "audience": "Audience",
+      "message": "Message"
+    },
+    "noApprovedTemplates": "No approved templates yet. WhatsApp only allows approved templates for campaigns.",
+    "goTemplates": "Create a template",
+    "approvedTemplate": "Approved template",
+    "approvedTemplateHint": "Placeholders are filled for each customer automatically.",
+    "pickTemplate": "— Choose a template —",
+    "pickTemplateToPreview": "Choose a template to see the message preview.",
+    "webhook": {
+      "title": "Delivery reports & replies (webhook)",
+      "help": "In your Meta app → WhatsApp → Configuration → Webhook, paste these two values, then subscribe to the fields below.",
+      "url": "Callback URL",
+      "token": "Verify token",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "fields": "Subscribe to: messages, message_template_status_update.",
+      "appSecret": "Meta app secret",
+      "appSecretHint": "From your Meta app → App settings → Basic. Used to check that reports really come from Meta.",
+      "automatic": "Delivery reports, read receipts, replies and template approvals arrive automatically for this connection."
+    },
+    "ob": {
+      "title": "Set up WhatsApp for your shop",
+      "subtitle": "Finish these steps right here. It takes about 10 minutes.",
+      "allDone": "WhatsApp is ready",
+      "allDoneHelp": "Bills go out automatically and you can send offers to your customers.",
+      "progress": "{{done}} of {{total}} done",
+      "firstCampaign": "Send your first campaign",
+      "waiting": "Waiting for WhatsApp approval (usually a few minutes). This page updates by itself.",
+      "tryAgain": "Fix & submit again",
+      "connect": {
+        "title": "Connect your WhatsApp Business number",
+        "help": "Log in with Facebook in the popup, pick your business and verify your number with an OTP.",
+        "notReady": "One-click connect is not switched on yet. Please contact support.",
+        "notReadyAdmin": "One-click connect needs the Meta app details on the Platform page.",
+        "openPlatform": "Open Platform → WhatsApp",
+        "manual": "Use API details instead"
+      },
+      "test": {
+        "title": "Send a test message",
+        "help": "Send WhatsApp's 'Hello World' to your own mobile to check the connection."
+      },
+      "bill": {
+        "title": "Send bills on WhatsApp automatically",
+        "help": "One click creates the bill message in your language and sends it to WhatsApp for approval. After approval every bill with a mobile number is sent automatically.",
+        "action": "Set up bill messages"
+      },
+      "templates": {
+        "title": "Get offer templates approved",
+        "help": "One click creates a festival offer, a 'we miss you' message and a payment reminder, and sends them for approval.",
+        "count": "{{approved}} approved · {{pending}} in review",
+        "action": "Create 3 ready templates",
+        "own": "Write my own"
+      },
+      "customers": {
+        "title": "Customers who agreed to WhatsApp",
+        "help": "Offers go only to customers who said yes. Tick 'Agrees to WhatsApp messages' in the customer's details.",
+        "count": "{{agreed}} of {{total}} customers agreed",
+        "action": "Open customers"
+      },
+      "payment": {
+        "title": "Add a payment method for WhatsApp",
+        "help": "WhatsApp charges per message (about ₹0.80 for offers, ₹0.12 for bills; replies within 24 hours are free). Add a card or UPI autopay once in your WhatsApp account.",
+        "open": "Open WhatsApp billing",
+        "confirm": "I have added a payment method"
+      }
+    },
+    "inbox": {
+      "notConnected": "Connect WhatsApp Business to chat with customers here.",
+      "notConnectedHint": "Customer replies to your bills and offers will show up in this inbox.",
+      "search": "Search name, number or message",
+      "newChat": "New chat",
+      "newChatHelp": "Start a chat with any mobile number.",
+      "startChat": "Start chat",
+      "filters": {
+        "open": "Open",
+        "unread": "Unread",
+        "mine": "Mine",
+        "resolved": "Resolved"
+      },
+      "empty": "No chats here yet. Customer replies appear here automatically.",
+      "pick": "Choose a chat on the left to read and reply.",
+      "assignedTo": "Assigned to {{name}}",
+      "assignMe": "Assign to me",
+      "unassign": "Unassign",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "noMessages": "No messages yet.",
+      "template": "Template",
+      "type": "Type a message (Enter to send, Shift+Enter for new line)",
+      "sendTemplate": "Send template",
+      "windowLeft_one": "You can reply freely for {{count}} more hour.",
+      "windowLeft_other": "You can reply freely for {{count}} more hours.",
+      "windowClosed": "More than 24 hours since the customer's last message: WhatsApp only allows an approved template now.",
+      "chats": "Chats",
+      "noMatch": "No chats match your search.",
+      "welcomeTitle": "Your WhatsApp inbox",
+      "tip24h": "After a customer messages you, you can reply freely for 24 hours.",
+      "tipTemplate": "After 24 hours, restart the chat with an approved template.",
+      "tipAssign": "Assign chats to yourself so customers always get an answer.",
+      "windowChip_one": "Reply window · {{count}}h left",
+      "windowChip_other": "Reply window · {{count}}h left",
+      "templateOnly": "Template only",
+      "details": "Customer details",
+      "optedIn": "Agreed to WhatsApp",
+      "notOptedIn": "Not opted in",
+      "notCustomer": "Not a customer yet",
+      "due": "Due",
+      "spent": "Total spent",
+      "bills": "Bills",
+      "lastVisit": "Last visit",
+      "customerSince": "Customer since",
+      "messages": "Messages",
+      "firstChat": "First chat",
+      "assigned": "Assigned to"
+    },
+    "billTemplatePick": "Choose an approved template. Use {bill_no} {amount} {date} {link} in it for bill details.",
+    "notApprovedName": "not an approved template",
+    "crop": {
+      "title": "Crop & adjust banner",
+      "help": "Drag to move. Zoom out to fit the whole picture; the edges get the background colour.",
+      "zoom": "Zoom",
+      "fit": "Fit whole image",
+      "rotate": "Rotate",
+      "background": "Background",
+      "custom": "Custom colour",
+      "apply": "Use this banner",
+      "recrop": "Crop / adjust"
+    },
+    "import": {
+      "drop": "Choose or drop a .csv or .xlsx file",
+      "reading": "Reading {{name}}…",
+      "hint": "Needs a Phone (or Mobile) column; Name is optional. Up to 5,000 contacts.",
+      "remove": "Remove file",
+      "valid": "Valid numbers",
+      "duplicates": "Duplicates removed",
+      "invalid": "Invalid",
+      "columns": "Phone column: {{phone}} · Name column: {{name}}",
+      "showInvalid": "Show invalid rows",
+      "row": "Row {{row}}",
+      "sample": "Download sample file",
+      "consent": "These contacts agreed to get WhatsApp messages from us",
+      "consentHelp": "WhatsApp only allows messages to people who opted in. Messaging people who didn't can get your number blocked. Anyone who replied STOP is skipped automatically.",
+      "ready_one": "{{count}} contact will get this campaign and is saved to Customers.",
+      "ready_other": "{{count}} contacts will get this campaign and are saved to Customers."
+    },
+    "headline": "Chat with customers, send bills and run offers, all from one place.",
+    "pill": {
+      "tapToSend": "Tap-to-send mode",
+      "notConnected": "Not connected",
+      "quality": {
+        "high": "Quality: High",
+        "medium": "Quality: Medium",
+        "low": "Quality: Low"
+      }
+    },
+    "ov": {
+      "range": "Time range",
+      "lastDays_one": "Today",
+      "lastDays_other": "Last {{count}} days",
+      "openInbox": "Open inbox",
+      "manage": "Manage",
+      "recent": "Recent campaigns",
+      "viewAll": "View all",
+      "kpi": {
+        "sent": "Messages sent",
+        "failed_one": "{{count}} failed",
+        "failed_other": "{{count}} failed",
+        "noFailed": "No failures",
+        "delivered": "Delivered",
+        "ofSent": "{{n}} of {{total}} sent",
+        "read": "Read",
+        "ofDelivered": "{{n}} of {{total}} delivered",
+        "received": "Customer messages",
+        "replyRate": "Campaign reply rate {{pct}}%"
+      },
+      "chart": {
+        "sent": "Messages sent per day",
+        "received": "Customer messages per day",
+        "subtitle": "Last {{count}} days",
+        "day": "Day",
+        "series": "Show",
+        "messages_one": "{{count}} message",
+        "messages_other": "{{count}} messages"
+      },
+      "funnel": {
+        "title": "Campaign funnel",
+        "subtitle": "All campaigns in the last {{count}} days",
+        "audience": "Audience",
+        "stage": "Stage",
+        "people": "Customers",
+        "empty": "No campaigns in this period yet."
+      },
+      "inbox": {
+        "waiting": "Waiting for reply",
+        "open": "Open chats"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "import": "Import",
+        "optedIn": "Agreed to WhatsApp (of {{total}})",
+        "optedOut": "Unsubscribed"
+      }
+    },
+    "shop": {
+      "title": "Shopify + WhatsApp",
+      "subtitle": "Recover abandoned checkouts and keep buyers updated on WhatsApp. Orders arrive in Online orders.",
+      "f": {
+        "cart": "Abandoned checkout",
+        "cartText": "Customers who left checkout get a reminder with a link to finish.",
+        "order": "Order confirmation",
+        "orderText": "Every new order gets a WhatsApp confirmation with a tracking link.",
+        "shipped": "Order shipped",
+        "shippedText": "When you fulfil the order in Shopify, the customer gets the tracking link."
+      },
+      "connectTitle": "Connect your Shopify store",
+      "connectHelp": "Paste the details of the Shopify app you created (see the steps on the right).",
+      "needPublic": "Shopify can't reach this computer: orders would be sent to {{url}}. In backend\\.env set FRONTEND_URL to your public https address (your tunnel while testing), restart the backend, then connect.",
+      "domain": "Store address",
+      "domainHint": "In your Shopify admin web address: admin.shopify.com/store/your-store means your-store.myshopify.com. You can paste that admin address too.",
+      "token": "Admin API access token",
+      "secret": "API secret key",
+      "secretHint": "Used to check that order data really comes from Shopify",
+      "store": "Orders go to",
+      "storeHint": "The branch whose staff handle Shopify orders",
+      "connect": "Connect Shopify",
+      "connected": "Shopify connected. New checkouts and orders will appear here.",
+      "guideTitle": "Create the Shopify app (5 min)",
+      "guideHelp": "Done once, in Shopify's Dev Dashboard.",
+      "guide": {
+        "1": "Open dev.shopify.com → Apps → Create app, and name it Sharp ERP.",
+        "2": "Versions → create a version: under Access → Scopes add the permissions below, then Release.",
+        "3": "Overview → Install app, and choose your store (Shuddhayu Oils).",
+        "4": "Settings → Credentials: copy the Client ID and the Client secret (shpss_…).",
+        "5": "Paste them here with your store's .myshopify.com address.",
+        "6": "Click Connect. Sharp ERP gets the access token itself and renews it every day."
+      },
+      "live": "Live",
+      "lastEvent": "last update {{when}}",
+      "noEvents": "waiting for the first checkout or order",
+      "openAdmin": "Shopify admin",
+      "needWhatsApp": "Connect WhatsApp Business (Get started) so these messages can be sent.",
+      "st": {
+        "abandoned": "Abandoned checkouts",
+        "waiting_one": "{{count}} reminder due",
+        "waiting_other": "{{count}} reminders due",
+        "reminded": "Reminders sent",
+        "lastDays": "Last {{count}} days",
+        "recovered": "Carts recovered",
+        "orders": "Shopify orders"
+      },
+      "templatesPrompt": "Create the three ready-made WhatsApp templates for Shopify in one click.",
+      "makeTemplates": "Create templates",
+      "cartHelp": "Sent once if the customer does not buy within the delay.",
+      "orderHelp": "Sent when the order is placed.",
+      "shippedHelp": "Sent when you fulfil the order in Shopify.",
+      "delay": "Send after",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "marketingOnly": "Only customers who accepted marketing",
+      "marketingOnlyHelp": "Safest for your WhatsApp number: Shopify asks this at checkout.",
+      "template": "WhatsApp template",
+      "waitApproval": "Will send once WhatsApp approves it.",
+      "recentCheckouts": "Recent checkouts",
+      "recentCheckoutsHelp": "Customers who started checkout and typed their details.",
+      "recentOrders": "Recent Shopify orders",
+      "recentOrdersHelp": "Also listed in Online orders for your staff.",
+      "noCheckouts": "No checkouts yet.",
+      "noOrders": "No orders yet.",
+      "guest": "Guest",
+      "cb": {
+        "recovered": "Recovered",
+        "bought": "Bought",
+        "reminded": "Reminded",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "noPhone": "No phone",
+        "waiting": "Waiting"
+      },
+      "ms": {
+        "sent": "sent",
+        "failed": "failed",
+        "skipped": "skipped"
+      },
+      "confirmation": "Confirmation",
+      "shippedMsg": "Shipped",
+      "unmatched": "Not in your catalogue: {{items}}. Add the same SKU to the product in Sharp ERP so future orders match.",
+      "jobsNote": "Reminders go out every minute while Sharp ERP is open. On the server, run: python manage.py run_whatsapp_jobs",
+      "disconnectTitle": "Disconnect Shopify?",
+      "disconnectBody": "Reminders and order messages stop. Past orders stay in Online orders.",
+      "domainWrong": "This looks like your own website domain. Use the .myshopify.com address (or paste your Shopify admin address).",
+      "clientId": "Client ID",
+      "clientIdHint": "Dev Dashboard → your app → Settings → Credentials",
+      "clientSecret": "Client secret",
+      "secretFormat": "The Client secret starts with shpss_. Check you did not paste the Client ID here.",
+      "swapped": "This is the Client secret (shpss_…). Put it in the Client secret box, and the Client ID here.",
+      "useToken": "Created the app in Shopify admin (Develop apps) and have an shpat_ token? Use that instead",
+      "useClient": "Use Client ID + Client secret (Dev Dashboard app) instead",
+      "recheck": "Re-check permissions",
+      "recheckOk": "All Shopify notifications are set up."
+    },
+    "gk": {
+      "title": "GoKwik checkout: abandoned carts",
+      "help": "Using GoKwik? Its abandoned carts come here and get the same WhatsApp reminder.",
+      "on": "Connect GoKwik",
+      "off": "Disconnect GoKwik",
+      "receiving": "Receiving",
+      "waiting": "Waiting for GoKwik",
+      "needPublic": "GoKwik can't reach this computer yet: set FRONTEND_URL in backend\\.env to your public https address and restart the backend.",
+      "url": "Webhook URL",
+      "headerName": "Header name",
+      "headerValue": "Header value (secret key)",
+      "lastEvent": "Last data from GoKwik: {{when}}",
+      "noEvent": "Nothing received yet. Use GoKwik's Send test, or wait for an abandoned cart.",
+      "lastData": "Show the last data GoKwik sent",
+      "step": {
+        "1": "GoKwik dashboard → Checkout settings → Integrations → Abandoned Cart Configure Webhooks.",
+        "2": "Provider: Custom. Paste the Webhook URL.",
+        "3": "Add Header: name X-API-KEY, value = the secret key here.",
+        "4": "Click Send test (it should appear here), then Save Changes.",
+        "5": "Keep 'Send Abandoned Checkouts to Shopify' off: GoKwik allows only one of the two."
+      },
+      "offTitle": "Disconnect GoKwik?",
+      "offBody": "The current key stops working; GoKwik's carts will no longer arrive. You can connect again with a new key."
+    }
   }
 }

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Building2, CircleCheck, Circle, Inbox, LayoutDashboard, LogOut } from "lucide-react";
+import { BarChart3, Building2, CircleCheck, Circle, Inbox, LayoutDashboard, LogOut, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -24,6 +24,7 @@ import { useList } from "@/lib/useList";
 import { PlatformLeads, type LeadStatus } from "./PlatformLeads";
 import { PlatformOverview, TrialBadge, type PlatformSummary } from "./PlatformOverview";
 import { PlatformTraffic, type TrafficSummary } from "./PlatformTraffic";
+import { PlatformWhatsApp } from "./PlatformWhatsApp";
 
 interface PlatformOrg {
   id: string;
@@ -69,7 +70,7 @@ interface PlatformOrgDetail extends PlatformOrg {
   setup: { store: boolean; products: boolean; counter_login: boolean; staff: boolean; first_bill: boolean };
 }
 
-type Tab = "overview" | "leads" | "traffic" | "businesses";
+type Tab = "overview" | "leads" | "traffic" | "businesses" | "whatsapp";
 
 
 /** Super admin console: every business using the software, with store/counter-wise sales. */
@@ -87,6 +88,7 @@ export function PlatformPage() {
     { key: "leads", label: t("platform.tabs.leads"), icon: Inbox, badge: newLeads },
     { key: "traffic", label: t("platform.tabs.traffic"), icon: BarChart3 },
     { key: "businesses", label: t("platform.tabs.businesses"), icon: Building2 },
+    { key: "whatsapp", label: t("platform.tabs.whatsapp"), icon: MessageCircle },
   ];
 
   return (
@@ -136,6 +138,7 @@ export function PlatformPage() {
               </>
             )
           ))}
+        {tab === "whatsapp" && <PlatformWhatsApp />}
         {tab === "leads" && <PlatformLeads counts={traffic.data?.leads_by_status as Partial<Record<LeadStatus, number>> | undefined} />}
         {tab === "traffic" &&
           (traffic.isPending ? (

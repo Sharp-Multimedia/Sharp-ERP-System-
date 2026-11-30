@@ -1,4 +1,4 @@
-# Graph Report - Xspert ERP  (2026-10-22)
+# Graph Report - Sharp ERP  (2026-10-22)
 
 ## Corpus Check
 - 221 files · ~98,336 words
@@ -61,7 +61,7 @@
 - test_isolation.py
 - dependencies
 - LoginPage
-- Xspert ERP Solutions — Architecture
+- Sharp ERP Solutions — Architecture
 - devDependencies
 - accounts/services.py
 - CountViewSet
@@ -311,9 +311,9 @@ Nodes (15): dependencies, clsx, @fontsource/noto-sans-devanagari, @fontsource-va
 Cohesion: 0.18
 Nodes (9): App(), ToastProvider(), renderLogin(), AuthProvider(), read(), storeKey(), write(), react-dom (+1 more)
 
-### Community 50 - "Xspert ERP Solutions — Architecture"
+### Community 50 - "Sharp ERP Solutions — Architecture"
 Cohesion: 0.09
-Nodes (19): 1. Starting point (Stage 1 assessment), 2. Directory structure, 3. Tenancy and authorization model, 4. Entity relationships, 5. Milestones, 6. Critical architectural risks, Xspert ERP Solutions — Architecture, How to test manually (+11 more)
+Nodes (19): 1. Starting point (Stage 1 assessment), 2. Directory structure, 3. Tenancy and authorization model, 4. Entity relationships, 5. Milestones, 6. Critical architectural risks, Sharp ERP Solutions — Architecture, How to test manually (+11 more)
 
 ### Community 51 - "devDependencies"
 Cohesion: 0.15

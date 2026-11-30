@@ -33,7 +33,7 @@ describe("LoginPage localisation", () => {
     await i18n.changeLanguage(lang);
     renderLogin();
     expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
-    expect(screen.getByLabelText(new RegExp(password))).toBeInTheDocument();
+    expect(screen.getByLabelText(new RegExp(password), { selector: "input" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe(lang);
   });
 });

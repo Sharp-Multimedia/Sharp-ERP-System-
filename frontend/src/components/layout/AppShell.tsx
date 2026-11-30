@@ -17,6 +17,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-do
 
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { IconButton } from "@/components/ui/Button";
+import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { LoadingState } from "@/components/ui/States";
 import { useAuth, useSession } from "@/features/auth/session";
 import { api } from "@/lib/api";
@@ -29,7 +30,7 @@ import { TrialBanner } from "./TrialBanner";
 import { useCounterFullscreen, useIsCounterUser } from "./counterMode";
 import { COUNTER_LOGIN, PLATFORM_ADMIN, visibleNav } from "./nav";
 
-const COLLAPSE_KEY = "xspert.sidebar.collapsed";
+const COLLAPSE_KEY = "sharp.sidebar.collapsed";
 
 export function AppShell() {
   const { t } = useTranslation();
@@ -87,9 +88,11 @@ export function AppShell() {
         <OfflineBanner />
         <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <Suspense fallback={<LoadingState />}>
-              <Outlet />
-            </Suspense>
+            <ErrorBoundary resetKey={location.pathname}>
+              <Suspense fallback={<LoadingState />}>
+                <Outlet />
+              </Suspense>
+            </ErrorBoundary>
           </div>
         </main>
       </div>

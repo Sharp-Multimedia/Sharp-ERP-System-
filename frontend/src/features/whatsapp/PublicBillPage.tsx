@@ -114,7 +114,7 @@ export function PublicBillPage() {
         </div>
         <p className="pb-5 text-center text-[11px] text-subtle">
           Thank you for shopping with us · Billing by{" "}
-          <a href="https://erp.xspert.in/?utm_source=bill&utm_campaign=whatsapp-bill" className="font-semibold text-brand-700" target="_blank" rel="noreferrer">
+          <a href="/?utm_source=bill&utm_campaign=whatsapp-bill" className="font-semibold text-brand-700" target="_blank" rel="noreferrer">
             Sharp ERP
           </a>
         </p>

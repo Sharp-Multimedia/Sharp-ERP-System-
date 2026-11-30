@@ -22,7 +22,7 @@ export function Modal({
   description?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { t } = useTranslation();
@@ -34,7 +34,7 @@ export function Modal({
     if (!open && el.open) el.close();
   }, [open]);
 
-  const widths = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl" };
+  const widths = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl", xl: "max-w-5xl" };
 
   return (
     <dialog

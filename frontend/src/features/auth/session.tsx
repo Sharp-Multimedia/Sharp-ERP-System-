@@ -5,14 +5,14 @@ import i18n, { LANGUAGES, type Lang } from "@/i18n";
 import { api, isAuthError, setTenantHeaders } from "@/lib/api";
 import type { Me, MembershipStore, MembershipSummary } from "@/types/api";
 
-const ORG_KEY = "xspert.org";
-const HAD_SESSION_KEY = "xspert.hadSession";
+const ORG_KEY = "sharp.org";
+const HAD_SESSION_KEY = "sharp.hadSession";
 
 /** True if someone has been signed in on this browser before (until they sign out). */
 export function likelySignedIn() {
   return read(HAD_SESSION_KEY) === "1";
 }
-const storeKey = (orgId: string) => `xspert.store.${orgId}`;
+const storeKey = (orgId: string) => `sharp.store.${orgId}`;
 
 function read(key: string) {
   try {
@@ -50,7 +50,11 @@ interface AuthState {
   setMe: (me: Me | null) => void;
 }
 
-const AuthContext = createContext<AuthState | null>(null);
+// Kept on globalThis so a dev hot-reload of this module (e.g. after a translation edit, via "@/i18n") reuses the
+// same context; otherwise screens loaded afterwards look for a new context the mounted AuthProvider never provides
+// ("useAuth must be used inside AuthProvider"). In production the module runs once, so this changes nothing.
+const g = globalThis as typeof globalThis & { __sharpAuthContext?: React.Context<AuthState | null> };
+const AuthContext = (g.__sharpAuthContext ??= createContext<AuthState | null>(null));
 
 export const ME_KEY = ["me"] as const;
 

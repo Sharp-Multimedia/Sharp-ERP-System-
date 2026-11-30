@@ -25,7 +25,7 @@ def _clear_throttle_cache():
 
 @pytest.fixture
 def admin_client():
-    user = get_user_model().objects.create_superuser(email="root@xspert.test", password="Kirana#2026secure")
+    user = get_user_model().objects.create_superuser(email="root@sharp.test", password="Kirana#2026secure")
     c = APIClient()
     c.force_authenticate(user)
     return c
@@ -35,7 +35,7 @@ def test_classify_source():
     assert classify_source("", "https://www.google.com/search?q=billing") == "Google"
     assert classify_source("", "https://l.instagram.com/?u=x") == "Instagram"
     assert classify_source("", "") == "Direct"
-    assert classify_source("", "https://erp.xspert.in/pricing", own_host="erp.xspert.in") == "Direct"
+    assert classify_source("", "https://erp.sharp.test/pricing", own_host="erp.sharp.test") == "Direct"
     assert classify_source("whatsapp", "https://www.google.com/") == "Whatsapp"  # campaign tag wins
     assert classify_source("", "https://some-blog.in/post") == "some-blog.in"
 

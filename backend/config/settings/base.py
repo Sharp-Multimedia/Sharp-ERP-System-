@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "apps.portal",
     "apps.marketing",
     "apps.messaging",
+    "apps.shopify",
 ]
 
 MIDDLEWARE = [
@@ -102,7 +103,7 @@ CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = False  # the SPA reads it to send X-CSRFToken
 
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:5173")
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Sharp ERP <no-reply@xspert.local>")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Sharp ERP <no-reply@sharp.local>")
 EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
 
 REST_FRAMEWORK = {
@@ -136,6 +137,15 @@ REST_FRAMEWORK = {
 
 # Customer app: every customer can first sign in with their mobile + this password, then must change it.
 PORTAL_DEFAULT_PASSWORD = env("PORTAL_DEFAULT_PASSWORD", default="CB2144")
+
+# WhatsApp one-click connect (Meta Embedded Signup). Needs our Meta app (Tech Provider) with
+# "Facebook Login for Business" set up; leave blank to offer only the manual token form.
+META_APP_ID = env("META_APP_ID", default="")
+META_APP_SECRET = env("META_APP_SECRET", default="")
+META_ES_CONFIG_ID = env("META_ES_CONFIG_ID", default="")
+META_GRAPH_VERSION = env("META_GRAPH_VERSION", default="v21.0")
+# Any random string; paste the same value in the Meta app's Webhooks page ("Verify token").
+META_WEBHOOK_VERIFY_TOKEN = env("META_WEBHOOK_VERIFY_TOKEN", default="")
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Sharp ERP System API",

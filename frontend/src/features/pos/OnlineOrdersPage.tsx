@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bike, Check, Clock, MapPin, Phone, ReceiptText, ScanBarcode, Store, XCircle } from "lucide-react";
+import { Bike, Check, Clock, Copy, ExternalLink, MapPin, Phone, ReceiptText, ScanBarcode, Store, XCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +15,37 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/format";
 import type { Paginated } from "@/types/api";
+
+/** The customer website for this business, on the same host the staff app is running on (works locally too). */
+function ShopLinkActions() {
+  const { t } = useTranslation();
+  const session = useSession();
+  const toast = useToast();
+  const slug = session.membership?.organization.slug;
+  if (!slug) return null;
+  const url = `${window.location.origin}/shop/${slug}`;
+  return (
+    <>
+      <Button
+        variant="secondary"
+        icon={<Copy className="size-4" />}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            toast.success(t("onlineOrders.shopLinkCopied", { url }));
+          } catch {
+            window.prompt(t("onlineOrders.copyShopLink"), url);
+          }
+        }}
+      >
+        {t("onlineOrders.copyShopLink")}
+      </Button>
+      <Button icon={<ExternalLink className="size-4" />} onClick={() => window.open(url, "_blank", "noopener")}>
+        {t("onlineOrders.openShop")}
+      </Button>
+    </>
+  );
+}
 
 export type OnlineStatus = "placed" | "confirmed" | "ready" | "out_for_delivery" | "completed" | "cancelled";
 
@@ -104,7 +135,7 @@ export function OnlineOrdersPage() {
 
   return (
     <>
-      <PageHeader title={t("onlineOrders.title")} description={t("onlineOrders.subtitle")} />
+      <PageHeader title={t("onlineOrders.title")} description={t("onlineOrders.subtitle")} actions={<ShopLinkActions />} />
       <div className="mb-4 flex flex-wrap gap-1 rounded-xl border border-line bg-white p-1 shadow-card">
         {TABS.map((k) => {
           const n = k === "open" ? open : counts.data?.[k] ?? 0;

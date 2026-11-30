@@ -8,8 +8,8 @@ note the page, what you did, and take a screenshot.
 - Backend running: `cd backend` → `.venv\Scripts\python manage.py runserver 0.0.0.0:8000` (only one copy)
 - Frontend running: `cd frontend` → `npm run dev` (or `npm run dev:https` for phone camera / scale)
 - Logins
-  - Your shop: `xspert01@gmail.com` (owner) — shop link `/shop/choice-bazaar`
-  - Demo shop with 60 days of data: `demo@xspert.test` / `Demo#2026kirana`; cashiers `cashier1@xspert.test`, `cashier2@xspert.test` (same password)
+  - Your shop: your own owner login — shop link `/shop/choice-bazaar`
+  - Demo shop with 60 days of data: `demo@sharp.test` / `Demo#2026kirana`; cashiers `cashier1@sharp.test`, `cashier2@sharp.test` (same password)
   - Demo customer app: `/shop/demo-kirana-store-test-data`, mobile `9886848884`, password `CB2144`
 - Test on: Chrome on the counter PC, and one Android phone (Chrome)
 

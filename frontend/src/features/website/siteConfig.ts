@@ -6,15 +6,24 @@ export const CONTACT = {
   whatsapp: "919970539363",
   /** Shown on the page and used for the tel: link. */
   phone: "+91 99705 39363",
-  email: "xspert01@gmail.com",
+  email: "developer.sharpmultimedia@gmail.com",
 };
 
 /** Shown on the Privacy, Terms and Data deletion pages (required by Meta). Use the exact legal name on your GST/Udyam certificate. */
 export const LEGAL = {
   product: "Sharp ERP",
   company: "Sharp ERP System",
-  email: "purisrank@gmail.com",
+  email: "developer.sharpmultimedia@gmail.com",
   updated: "12 November 2026",
+};
+
+/**
+ * Product demo video. null hides the video section and its links. To show one, put the files in public/video, set
+ * { src: "/video/sharp-erp-demo.mp4", poster: "/video/sharp-erp-demo-poster.jpg" } and update CHAPTERS in VideoDemo.tsx.
+ */
+export const DEMO_VIDEO: { src: string; poster: string } | null = {
+  src: "/video/sharp-erp-demo.mp4",
+  poster: "/video/sharp-erp-demo-poster.jpg",
 };
 
 export const TRIAL_DAYS = 14;

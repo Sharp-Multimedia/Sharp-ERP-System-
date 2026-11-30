@@ -8,7 +8,7 @@ import mr from "./locales/mr.json";
 export const LANGUAGES = ["en", "mr", "hi"] as const;
 export type Lang = (typeof LANGUAGES)[number];
 
-const STORAGE_KEY = "xspert.lang";
+const STORAGE_KEY = "sharp.lang";
 
 function initialLanguage(): Lang {
   try {

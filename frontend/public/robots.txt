@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://erp.xspert.in/sitemap.xml
+Sitemap: https://erp.sharpmultimedia.in/sitemap.xml

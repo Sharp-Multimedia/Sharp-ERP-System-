@@ -1,4 +1,6 @@
-import { useId, type ComponentProps, type ReactNode } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "@/lib/cn";
 
@@ -13,6 +15,28 @@ const width = (className?: string) => (className && /(^|\s)w-/.test(className) ?
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, width(className), "h-10", className)} {...props} />;
+}
+
+/** Password / secret field with an eye button to show or hide what was typed. */
+export function PasswordInput({ className, ...props }: Omit<ComponentProps<"input">, "type">) {
+  const { t } = useTranslation();
+  const [show, setShow] = useState(false);
+  return (
+    <div className={cn("relative", width(className), className)}>
+      <input {...props} type={show ? "text" : "password"} className={cn(control, "h-10 w-full pr-11")} />
+      <button
+        type="button"
+        onClick={() => setShow((v) => !v)}
+        aria-label={show ? t("common.hidePassword") : t("common.showPassword")}
+        aria-pressed={show}
+        title={show ? t("common.hidePassword") : t("common.showPassword")}
+        disabled={props.disabled}
+        className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-md text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:opacity-50"
+      >
+        {show ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+      </button>
+    </div>
+  );
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {

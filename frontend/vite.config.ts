@@ -27,6 +27,8 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Dev only: lets a Cloudflare quick tunnel reach the local app (Meta needs public legal pages + webhook while testing).
+    allowedHosts: [".trycloudflare.com"],
     // Same-origin proxy so session + CSRF cookies work without CORS.
     // xfwd sends X-Forwarded-Proto so Django sees the HTTPS origin and CSRF checks pass.
     proxy: { "/api": { target: backend, changeOrigin: false, xfwd: true } },
