@@ -17,14 +17,55 @@ export const LEGAL = {
   updated: "30 November 2026",
 };
 
+export type DemoVideoLang = "en" | "hi" | "mr";
+
+export interface DemoVideoVariant {
+  lang: DemoVideoLang;
+  label: string;
+  badge: string;
+  playAria: string;
+  src: string;
+  poster: string;
+}
+
+const DEMO_POSTER = "/video/sharp-erp-demo-poster.jpg";
+
 /**
- * Product demo video. null hides the video section and its links. To show one, put the files in public/video, set
- * { src: "/video/sharp-erp-demo.mp4", poster: "/video/sharp-erp-demo-poster.jpg" } and update CHAPTERS in VideoDemo.tsx.
+ * Product demo videos stored in public/video across English, Hindi, and Marathi.
  */
-export const DEMO_VIDEO: { src: string; poster: string } | null = {
-  src: "/video/sharp-erp-demo.mp4",
-  poster: "/video/sharp-erp-demo-poster.jpg",
-};
+export const DEMO_VIDEOS: DemoVideoVariant[] = [
+  {
+    lang: "en",
+    label: "English",
+    badge: "2 min · English voice-over",
+    playAria: "Play the 2-minute demo video in English",
+    src: encodeURI("/video/sharp-erp-demo English.mp4"),
+    poster: DEMO_POSTER,
+  },
+  {
+    lang: "hi",
+    label: "हिन्दी (Hindi)",
+    badge: "2 min · हिंदी आवाज़ के साथ",
+    playAria: "Play the 2-minute demo video in Hindi",
+    src: encodeURI("/video/sharp-erp-demo Hindi.mp4"),
+    poster: DEMO_POSTER,
+  },
+  {
+    lang: "mr",
+    label: "मराठी (Marathi)",
+    badge: "2 min · मराठी आवाजासह",
+    playAria: "Play the 2-minute demo video in Marathi",
+    src: encodeURI("/video/sharp-erp-demo Marathi.mp4"),
+    poster: DEMO_POSTER,
+  },
+];
+
+/**
+ * Default product demo video metadata (null hides the demo section and links).
+ */
+export const DEMO_VIDEO: { src: string; poster: string } | null = DEMO_VIDEOS[0]
+  ? { src: DEMO_VIDEOS[0].src, poster: DEMO_VIDEOS[0].poster }
+  : null;
 
 export const TRIAL_DAYS = 14;
 

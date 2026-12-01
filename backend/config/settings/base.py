@@ -38,7 +38,9 @@ INSTALLED_APPS = [
     "apps.portal",
     "apps.marketing",
     "apps.messaging",
+    "apps.posters",
     "apps.shopify",
+    "apps.intelligence",
 ]
 
 MIDDLEWARE = [

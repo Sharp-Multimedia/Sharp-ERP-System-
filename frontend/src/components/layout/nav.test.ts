@@ -17,4 +17,10 @@ describe("visibleNav", () => {
       "/", "/scale", "/stores", "/staff", "/roles", "/devices", "/audit", "/organization",
     ]);
   });
+
+  it("shows WhatsApp and Festival Posters when whatsapp.manage is granted", () => {
+    const allowed = items(["whatsapp.manage"]);
+    expect(allowed).toContain("/whatsapp");
+    expect(allowed).toContain("/posters");
+  });
 });

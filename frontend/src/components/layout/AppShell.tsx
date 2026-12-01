@@ -4,8 +4,10 @@ import {
   LogOut,
   Maximize,
   Menu,
+  Mic,
   PanelLeftClose,
   PanelLeftOpen,
+  Sparkles,
   UserRound,
   Wifi,
   WifiOff,
@@ -19,6 +21,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { IconButton } from "@/components/ui/Button";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { LoadingState } from "@/components/ui/States";
+import { AiAssistantDrawer } from "@/features/assistant/AiAssistantDrawer";
 import { useAuth, useSession } from "@/features/auth/session";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -42,9 +45,22 @@ export function AppShell() {
     }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [voiceSeq, setVoiceSeq] = useState(0);
   const location = useLocation();
 
   useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.altKey && e.key.toLowerCase() === "a") || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        setAiOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const toggleCollapsed = () => {
     setCollapsed((c) => {
@@ -83,7 +99,14 @@ export function AppShell() {
       />
 
       <div className={cn("flex min-h-screen flex-col transition-[padding]", collapsed ? "lg:pl-16" : "lg:pl-60")}>
-        <Topbar onOpenMenu={() => setMobileOpen(true)} />
+        <Topbar
+          onOpenMenu={() => setMobileOpen(true)}
+          onOpenAi={() => setAiOpen(true)}
+          onStartVoiceAi={() => {
+            setAiOpen(true);
+            setVoiceSeq((n) => n + 1);
+          }}
+        />
         <TrialBanner />
         <OfflineBanner />
         <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8">
@@ -96,6 +119,33 @@ export function AppShell() {
           </div>
         </main>
       </div>
+
+      {!aiOpen && (
+        <div className="fixed right-5 bottom-5 z-30 flex items-center gap-1.5 print:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setAiOpen(true);
+              setVoiceSeq((n) => n + 1);
+            }}
+            title={t("assistant.tapToSpeak")}
+            aria-label={t("assistant.tapToSpeak")}
+            className="grid size-11 place-items-center rounded-full border border-line bg-white text-brand-700 shadow-lg transition hover:scale-105 hover:bg-brand-50"
+          >
+            <Mic className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setAiOpen(true)}
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-brand-700 px-4 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03] hover:bg-brand-800"
+          >
+            <Sparkles className="size-4" />
+            <span>{t("assistant.askAi")}</span>
+          </button>
+        </div>
+      )}
+
+      <AiAssistantDrawer open={aiOpen} onClose={() => setAiOpen(false)} autoListenKey={voiceSeq} />
     </div>
   );
 }
@@ -201,7 +251,15 @@ function Sidebar({
   );
 }
 
-function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
+function Topbar({
+  onOpenMenu,
+  onOpenAi,
+  onStartVoiceAi,
+}: {
+  onOpenMenu: () => void;
+  onOpenAi: () => void;
+  onStartVoiceAi: () => void;
+}) {
   const { t } = useTranslation();
   const counterUser = useIsCounterUser();
   const fullscreen = useCounterFullscreen(counterUser);
@@ -212,6 +270,25 @@ function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
       </IconButton>
       <TenantSelector />
       <div className="ml-auto flex items-center gap-2">
+        <div className="inline-flex items-center overflow-hidden rounded-full border border-brand-200 bg-brand-50/80 shadow-xs">
+          <button
+            type="button"
+            onClick={onOpenAi}
+            className="inline-flex h-8 items-center gap-1.5 px-3 text-xs font-semibold text-brand-800 hover:bg-brand-100/70 sm:text-[13px]"
+          >
+            <Sparkles className="size-3.5" aria-hidden />
+            <span className="hidden sm:inline">{t("assistant.askAi")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onStartVoiceAi}
+            title={t("assistant.tapToSpeak")}
+            aria-label={t("assistant.tapToSpeak")}
+            className="grid h-8 w-8 place-items-center border-l border-brand-200 text-brand-700 hover:bg-brand-100"
+          >
+            <Mic className="size-3.5" />
+          </button>
+        </div>
         {counterUser && fullscreen.supported && !fullscreen.isFull && (
           <button
             type="button"

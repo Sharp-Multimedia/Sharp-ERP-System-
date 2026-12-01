@@ -34,6 +34,7 @@ const LabelsPage = lazy(() => import("@/features/hardware/LabelsPage").then((m) 
 const ScalePage = lazy(() => import("@/features/hardware/ScalePage").then((m) => ({ default: m.ScalePage })));
 const AnalyticsPage = lazy(() => import("@/features/analytics/AnalyticsPage").then((m) => ({ default: m.AnalyticsPage })));
 const CustomersPage = lazy(() => import("@/features/customers/CustomersPage").then((m) => ({ default: m.CustomersPage })));
+const PostersPage = lazy(() => import("@/features/posters/PostersPage").then((m) => ({ default: m.PostersPage })));
 const WhatsAppPage = lazy(() => import("@/features/whatsapp/WhatsAppPage").then((m) => ({ default: m.WhatsAppPage })));
 const PrivacyPage = lazy(() => import("@/features/website/LegalPages").then((m) => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import("@/features/website/LegalPages").then((m) => ({ default: m.TermsPage })));
@@ -162,6 +163,7 @@ function AppRoutes() {
           <Route path="analytics" element={<Guard perm="report.view"><AnalyticsPage /></Guard>} />
           <Route path="customers" element={<Guard perm="customer.view"><CustomersPage /></Guard>} />
           <Route path="whatsapp" element={<Guard perm="whatsapp.manage"><WhatsAppPage /></Guard>} />
+          <Route path="posters" element={<Guard perm="whatsapp.manage"><PostersPage /></Guard>} />
           <Route path="employees" element={<Guard perm="hr.view"><EmployeesPage /></Guard>} />
           <Route path="attendance" element={<Guard perm="hr.view"><AttendancePage /></Guard>} />
           <Route path="payroll" element={<Guard perm="payroll.manage"><PayrollPage /></Guard>} />

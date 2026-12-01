@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, CheckCheck, CheckCircle2, Copy, FileText, History, Inbox, LayoutDashboard, Megaphone, MessageCircle, Plus, Reply, Rocket, Send, Settings2, ShoppingBag, SkipForward, Zap } from "lucide-react";
+import { Check, CheckCheck, CheckCircle2, Copy, FileText, History, Inbox, LayoutDashboard, Megaphone, MessageCircle, Plus, Reply, Rocket, Send, Settings2, ShoppingBag, SkipForward, Sparkles, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -23,6 +23,7 @@ import { OverviewTab } from "./overview";
 import { ShopifyTab } from "./shopify";
 import { GetStarted, useOnboarding } from "./onboarding";
 import { TemplatesTab, WhatsAppBubble, fillSample, useBannerUrl, useTemplates } from "./templates";
+import { FestivalPostersWorkspace } from "@/features/posters/FestivalPostersWorkspace";
 
 interface Campaign {
   id: string;
@@ -66,7 +67,7 @@ interface LogRow {
   created_at: string;
 }
 
-type Tab = "setup" | "overview" | "inbox" | "campaigns" | "templates" | "shopify" | "settings" | "log";
+type Tab = "setup" | "overview" | "inbox" | "campaigns" | "templates" | "posters" | "shopify" | "settings" | "log";
 const AUDIENCES = ["all", "due", "inactive", "recent", "upload"] as const;
 
 export function WhatsAppPage() {
@@ -89,6 +90,7 @@ export function WhatsAppPage() {
     { key: "inbox", label: t("whatsapp.tabs.inbox"), icon: Inbox, badge: unread ? String(unread) : undefined, accent: unread > 0 },
     { key: "campaigns", label: t("whatsapp.tabs.campaigns"), icon: Megaphone },
     { key: "templates", label: t("whatsapp.tabs.templates"), icon: FileText, badge: pending ? String(pending) : undefined },
+    { key: "posters", label: t("whatsapp.tabs.posters"), icon: Sparkles },
     { key: "shopify", label: t("whatsapp.tabs.shopify"), icon: ShoppingBag },
   ];
   const more: NavItem[] = [
@@ -131,6 +133,7 @@ export function WhatsAppPage() {
           <CampaignsTab apiReady={!!settings.data?.api_ready} onTemplates={() => go("templates")} startNew={newCampaign} onStarted={() => setNewCampaign(false)} />
         )}
         {tab === "templates" && <TemplatesTab apiReady={!!settings.data?.api_ready} />}
+        {tab === "posters" && <FestivalPostersWorkspace scope="organization" />}
         {tab === "shopify" && <ShopifyTab apiReady={!!settings.data?.api_ready} />}
         {tab === "settings" && (settings.isPending ? <LoadingState /> : settings.isError ? <ErrorState error={settings.error} onRetry={() => settings.refetch()} /> : <SettingsTab key={`${settings.data.phone_number_id}:${settings.data.connected_at ?? ""}`} s={settings.data} />)}
         {tab === "log" && <LogTab />}
